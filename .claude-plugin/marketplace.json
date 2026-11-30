@@ -1,0 +1,9 @@
+{
+  "name": "boards-anki-workflow",
+  "owner": { "name": "Vivian" },
+  "description": "Free Claude study workflows for USMLE Step 1 and Step 2 CK that search your own AnKing deck.",
+  "plugins": [
+    { "name": "step1-preclinical", "source": "./plugins/step1-preclinical", "description": "Step 1 / preclerkship free core" },
+    { "name": "step2-ck", "source": "./plugins/step2-ck", "description": "Step 2 CK / shelf free core" }
+  ]
+}

@@ -1,0 +1,8 @@
+# Never commit anyone's deck export, review data or settings
+anki_step1_master.json
+anki_step2_master.json
+_manifest*.json
+**/courses/*/
+!plugins/*/toolkit/courses/
+dist/
+.DS_Store
