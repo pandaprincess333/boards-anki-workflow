@@ -1,6 +1,6 @@
 ---
-name: step1-setup
-description: First-time setup and maintenance for the step1-preclinical workflow. Use when the student types /step1-setup, says they are new to the plugin, asks to set up, check, update or repair their step1_anki toolkit, connect their Anki deck, add course material, or change their settings (current block, course mode, personal, retire or yield tags). Installs or updates the toolkit scripts on their computer, fills in config.json with them and runs a test search.
+name: s1-setup
+description: First-time setup and maintenance for the step1-preclinical workflow. Use when the student types /s1-setup, says they are new to the plugin, asks to set up, check, update or repair their step1_anki toolkit, connect their Anki deck, add course material, or change their settings (current block, course mode, personal, retire or yield tags). Installs or updates the toolkit scripts on their computer, fills in config.json with them and runs a test search.
 ---
 
 # Step 1 setup and maintenance
@@ -9,7 +9,7 @@ This is a logistics workflow: no Anki block. Speak plainly; don't show file path
 
 The plugin carries the current toolkit in its `toolkit/` folder, two levels up from this skill's base directory (`<skill base>/../../toolkit/`): `search_deck_step1.py`, `course_search.py`, `export_anki_step1.py`, `config.json` (defaults), `README.md`, `Refresh Step 1 Export.command`, `Refresh Step 1 Export (Windows).bat`, `courses/HOW TO ADD COURSE FILES.txt`. Read the plugin's toolkit version from the `VERSION = "…"` line in its `search_deck_step1.py`.
 
-Run commands on the student's computer as step1-core §1 describes (device_bash when present, otherwise Bash on their own computer).
+Run commands on the student's computer as s1-core §1 describes (device_bash when present, otherwise Bash on their own computer).
 
 ## 0. Sandbox sessions
 
@@ -17,7 +17,7 @@ If the environment variable `STEP1_ANKI_DIR` is set, this is a maintainer test o
 
 ## 1. Find the toolkit folder
 
-Run the step1-core §1 locator with `info` instead of `search`.
+Run the s1-core §1 locator with `info` instead of `search`.
 - Found → note its `Toolkit version`, export date and Settings line, then go to step 3.
 - `NO_TOOLKIT` and no computer tools at all → tell the student this chat has to be opened in the Claude desktop app on the computer where Anki lives, then stop.
 - `NO_TOOLKIT` with computer tools → step 2.
@@ -49,7 +49,7 @@ From `info`:
 
 Ask, skipping anything already set unless the student wants to change it:
 1. **Current block** (e.g. Cardio-Pulm, Renal, or Dedicated).
-2. **Course material** (ask only if the step1-pro skill from the Pro add-on is available; otherwise skip and leave the default): use the course folder only when asked (`on_request`, default) or check it automatically for every entry and lecture request (`auto`).
+2. **Course material** (ask only if the s1-pro skill from the Pro add-on is available; otherwise skip and leave the default): use the course folder only when asked (`on_request`, default) or check it automatically for every entry and lecture request (`auto`).
 3. **Own cards**: the tag prefix on cards they made themselves (or none).
 4. **Retired cards**: the tag(s) they put on cards they've retired on purpose (or none).
 5. **Yield tags**: their own high / mid / low yield tags, if any.
@@ -57,10 +57,10 @@ Write the answers into `config.json` in place with a short python read-modify-wr
 
 ## 6. Course material (Pro add-on only)
 
-Skip this step unless the step1-pro skill (step1-preclinical-pro) is available in this session.
+Skip this step unless the s1-pro skill (step1-preclinical-pro) is available in this session.
 
 If they set a current block, create `courses/<Block>/` and tell them to drop that block's slides, PDFs, notes and objectives in it (pptx, pdf, docx, txt, md; images and scanned PDFs work too). Mention that they can also just attach files to a message. If files are already there, run `python3 course_search.py list` and report how many lectures were found and any marked NEEDS_READ.
 
 ## 7. Test and finish
 
-Run one test search through step1-core §4 steps 2 and 4 (for example `"MI|myocardial infarct" "troponin" "coagulative"`), and show the resulting Anki table so they can see their own cards. Finish with a short summary: toolkit version, deck export date and size, current block, course mode and course folders (Pro only), whether the Pro add-on is installed, and the one habit to keep (run the refresh about weekly with Anki open). Then list what they can type: /step1-explain, /step1-full, /step1-mechanism, /step1-compare, or just ask a question; with the Pro add-on also /step1-condition, /step1-drug, /step1-physiology, /step1-anatomy, /step1-molecular, /step1-lecture and /step1-pathway (list these only if Pro is installed).
+Run one test search through s1-core §4 steps 2 and 4 (for example `"MI|myocardial infarct" "troponin" "coagulative"`), and show the resulting Anki table so they can see their own cards. Finish with a short summary: toolkit version, deck export date and size, current block, course mode and course folders (Pro only), whether the Pro add-on is installed, and the one habit to keep (run the refresh about weekly with Anki open). Then list what they can type: /s1-qa, /s1-full, /s1-mechanism, /s1-compare, or just ask a question; with the Pro add-on also /s1-condition, /s1-drug, /s1-physiology, /s1-anatomy, /s1-molecular, /s1-lecture and /s1-pathway (list these only if Pro is installed).

@@ -1,13 +1,13 @@
 ---
-name: explain
-description: Q/A ANALYSIS, basic walkthrough (STEP2-EXPLAIN). Use when the student types /explain, says "STEP2-EXPLAIN", pastes a practice question stem, or shares a screenshot of a UWorld, NBME, AMBOSS or shelf question and asks to walk through the reasoning or why an answer is correct. If the Pro add-on's explain-full skill is available, use that instead. Gives the task, the decision pivot, the answer with its reasoning, the educational objective and the Anki block.
+name: s2-qa
+description: Q/A ANALYSIS, basic walkthrough (STEP2-EXPLAIN). Use when the student types /s2-qa, says "STEP2-EXPLAIN", pastes a practice question stem, or shares a screenshot of a UWorld, NBME, AMBOSS or shelf question and asks to walk through the reasoning or why an answer is correct. If the Pro add-on's s2-qa-full skill is available, use that instead. Gives the task, the decision pivot, the answer with its reasoning, the educational objective and the Anki block.
 ---
 
 # Q/A ANALYSIS (basic) — Step 2 walkthrough
 
-**First:** if the explain-full skill (step2-ck-pro) is available in this session, load it and follow it instead of this skill. Stop reading here.
+**First:** if the s2-qa-full skill (step2-ck-pro) is available in this session, load it and follow it instead of this skill. Stop reading here.
 
-Follow the step2-core skill for reasoning, deck search and the Anki block; load it first if it isn't already loaded. Never use cloze syntax.
+Follow the s2-core skill for reasoning, deck search and the Anki block; load it first if it isn't already loaded. Never use cloze syntax.
 
 Input handling:
 - If a screenshot is attached, read the stem, every answer choice and any marked correct answer from it.
@@ -30,4 +30,4 @@ The correct choice and 2–3 sentences on why it's the best step NOW. Name the s
 One line: "If [clinical scenario] → next step is [action] because [core reasoning]." Then: Yield: High / Medium / Low · shelf(ves) that test it (⭐ MULTI-SHELF if 2+).
 
 5) ANKI BLOCK
-Fresh search with the step2-core retrieval steps (3–6 keywords from this question's learning objective), then the Anki block. No Gap Assessment and no proposed cards in the basic walkthrough.
+Fresh search with the s2-core retrieval steps (3–6 keywords from this question's learning objective), then the Anki block. No Gap Assessment and no proposed cards in the basic walkthrough.

@@ -1,4 +1,4 @@
-# step1-preclinical (free core, v3.0.1)
+# step1-preclinical (free core, v4.0.0)
 
 A USMLE Step 1 / preclerkship study workflow for the Claude desktop app. Each student connects their **own** AnKing Step 1 deck. Nothing deck- or course-related is bundled in the plugin.
 
@@ -6,16 +6,16 @@ A USMLE Step 1 / preclerkship study workflow for the Claude desktop app. Each st
 
 | Part | What it does |
 |---|---|
-| step1-core | Reasoning model (hop chain, discrimination priority), deck search, Anki block, pre-send check. Used for every Step 1 reply |
-| /step1-explain | Basic question walkthrough: task + hop chain, the answer and why, educational objective, Anki block |
-| /step1-full · /step1-mechanism · /step1-compare | Worked reasoning · mechanism table only · side-by-side compare |
-| /step1-setup | Installs or updates the toolkit on the student's computer, fills in settings, runs a test |
+| s1-core | Reasoning model (hop chain, discrimination priority), deck search, Anki block, pre-send check. Used for every Step 1 reply |
+| /s1-qa | Basic question walkthrough: task + hop chain, the answer and why, educational objective, Anki block |
+| /s1-full · /s1-mechanism · /s1-compare | Worked reasoning · mechanism table only · side-by-side compare |
+| /s1-setup | Installs or updates the toolkit on the student's computer, fills in settings, runs a test |
 | Stop hook | Desktop app / Claude Code only: blocks a reply that contains cloze syntax, or NIDs when the table script wasn't run |
-| toolkit/ | The scripts copied into each student's `step1_anki` folder by /step1-setup |
+| toolkit/ | The scripts copied into each student's `step1_anki` folder by /s1-setup |
 
 ## Pro add-on (step1-preclinical-pro)
 
-Installed on top of this plugin. Adds the full walkthrough (answer-key check, answer-choice table, Gap Assessment with proposed cards), the condition, drug, physiology, anatomy and molecular entries, course-material integration and `/step1-lecture`, and `/step1-pathway` SVG cards. See the repository README for how to get it.
+Installed on top of this plugin. Adds the full walkthrough (answer-key check, answer-choice table, Gap Assessment with proposed cards), the condition, drug, physiology, anatomy and molecular entries, course-material integration and `/s1-lecture`, and `/s1-pathway` SVG cards. See the repository README for how to get it.
 
 ## Requirements (per student)
 
@@ -26,4 +26,4 @@ Installed on top of this plugin. Adds the full walkthrough (answer-key check, an
 
 ## Updating
 
-Edit the skill files, bump `version` in `.claude-plugin/plugin.json` (and `VERSION` in the toolkit scripts if they changed), repackage. Students reinstall and run `/step1-setup`, which updates their scripts and adds new settings without touching their config values, courses or deck export.
+Edit the skill files, bump `version` in `.claude-plugin/plugin.json` (and `VERSION` in the toolkit scripts if they changed), repackage. Students reinstall and run `/s1-setup`, which updates their scripts and adds new settings without touching their config values, courses or deck export.

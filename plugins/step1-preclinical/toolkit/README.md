@@ -20,7 +20,7 @@ It is used by the **step1-preclinical** plugin (or the Step 1 project template).
    - It writes `anki_step1_master.json` and `_manifest_step1.json` into this folder.
 3. Optional: put course files in `courses/<Block name>/` (see the note inside `courses/`).
 4. In the Claude desktop app, start a chat, choose **+ → Add folder** and pick this `step1_anki` folder.
-5. Type `/step1-setup` (plugin) or "set up my Step 1 toolkit" (project). Claude checks the folder and fills in `config.json` with you: current block, your retire tags, your own yield tags.
+5. Type `/s1-setup` (plugin) or "set up my Step 1 toolkit" (project). Claude checks the folder and fills in `config.json` with you: current block, your retire tags, your own yield tags.
 6. Test it: ask any Step 1 question. The reply should end with an "🗂 Anki" table of your own cards.
 
 ## Keeping it fresh

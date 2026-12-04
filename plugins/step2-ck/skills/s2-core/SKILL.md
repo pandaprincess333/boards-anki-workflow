@@ -1,6 +1,6 @@
 ---
-name: step2-core
-description: Use for EVERY Step 2 CK, shelf exam or USMLE-style medical question in the student's study workflow (diagnosis, next best step, management, drugs, tests, ethics/legal, a pasted vignette, or any reply that contains medical content), including free-form questions with no mode named. Holds the decision-first reasoning model, the Anki deck search with search_deck.py on the student's own computer, and the required Anki block. Not for Step 1, preclerkship or school block-exam questions (the step1-preclinical plugin handles those). The free mode skills (explain, full, algorithm, compare) and the step2-ck-pro add-on's skills (explain-full, condition, drug, nextstep, physiology, flowchart) build on this one; step2-setup installs and configures the toolkit.
+name: s2-core
+description: Use for EVERY Step 2 CK, shelf exam or USMLE-style medical question in the student's study workflow (diagnosis, next best step, management, drugs, tests, ethics/legal, a pasted vignette, or any reply that contains medical content), including free-form questions with no mode named. Holds the decision-first reasoning model, the Anki deck search with search_deck.py on the student's own computer, and the required Anki block. Not for Step 1, preclerkship or school block-exam questions (the step1-preclinical plugin handles those). The free mode skills (s2-qa, s2-full, s2-algorithm, s2-compare) and the step2-ck-pro add-on's skills (s2-qa-full, s2-condition, s2-drug, s2-nextstep, s2-physiology, s2-flowchart) build on this one; s2-setup installs and configures the toolkit.
 ---
 
 # Step 2 CK core: reasoning + Anki block
@@ -32,11 +32,11 @@ Tables (Notion-ready): plain Markdown, single-line cells, logic scenario → dec
 
 When no mode is named, answer directly, decision-first, then the Anki block. When the request is an entry ("condition entry", "drug entry", "nextstep", "physiology pathway") or an SVG flowchart, load that skill; its template overrides the general table rules here.
 
-Free vs Pro: the free step2-ck plugin has step2-core, explain (basic), full, algorithm, compare and step2-setup. The step2-ck-pro add-on adds explain-full, condition, drug, nextstep, physiology and flowchart. When the request fits a Pro skill that isn't available in this session, give the best free answer instead (a direct, decision-first answer, or an algorithm table for a flowchart request), end with the Anki block as usual, and add one plain line, once per conversation: "Full [condition/drug/…] entries are part of the Step 2 Pro add-on (see the README)." Don't mention Pro in any other situation.
+Free vs Pro: the free step2-ck plugin has s2-core, s2-qa (basic), s2-full, s2-algorithm, s2-compare and s2-setup. The step2-ck-pro add-on adds s2-qa-full, s2-condition, s2-drug, s2-nextstep, s2-physiology and s2-flowchart. When the request fits a Pro skill that isn't available in this session, give the best free answer instead (a direct, decision-first answer, or an algorithm table for a flowchart request), end with the Anki block as usual, and add one plain line, once per conversation: "Full [condition/drug/…] entries are part of the Step 2 Pro add-on (see the README)." Don't mention Pro in any other situation.
 
 ## 2. Searching the deck
 
-The deck export, settings and scripts live in a folder on the student's computer, normally `Documents/step2_anki` (set up with the step2-setup skill). It holds `search_deck.py`, `config.json`, and `anki_step2_master.json` (about 10 MB). Never cat, open or read the export. Always search with the script through the computer shell: device_bash when present, otherwise Bash when the session runs on the student's own computer.
+The deck export, settings and scripts live in a folder on the student's computer, normally `Documents/step2_anki` (set up with the s2-setup skill). It holds `search_deck.py`, `config.json`, and `anki_step2_master.json` (about 10 MB). Never cat, open or read the export. Always search with the script through the computer shell: device_bash when present, otherwise Bash when the session runs on the student's own computer.
 
 Each call is a fresh shell, so start every call by locating the folder (the one holding the deck export wins):
 
@@ -47,7 +47,7 @@ if [ -n "$STEP2_ANKI_DIR" ]; then T="$STEP2_ANKI_DIR/search_deck.py"; [ -f "$T" 
 Test and development override: if the environment variable `STEP2_ANKI_DIR` is set (the maintainer's test and development sessions set it to a sandbox folder), the locator uses that folder only and never searches Documents or connected folders. Students never set it.
 
 Failure handling:
-- `NO_TOOLKIT` with computer tools present: check the connected folders (get_device_info). If a `step2_anki` folder exists in Documents but isn't connected, request access to it once (device_request_folder_access), then retry. Otherwise tell the student in one line to add their step2_anki folder with + → Add folder, or to type /step2-setup if they have never set it up. Print no NIDs.
+- `NO_TOOLKIT` with computer tools present: check the connected folders (get_device_info). If a `step2_anki` folder exists in Documents but isn't connected, request access to it once (device_request_folder_access), then retry. Otherwise tell the student in one line to add their step2_anki folder with + → Add folder, or to type /s2-setup if they have never set it up. Print no NIDs.
 - No computer tools at all (the chat isn't linked to the student's computer): write exactly `⚠️ Anki deck not reachable — this chat isn't linked to the computer with your step2_anki folder. No NIDs listed.`
 - `NO_DECK`: tell the student in one line to run the "Refresh Step 2 Export" shortcut with Anki open.
 - `FILE_EVICTED`: stage that file from the computer (this downloads it from iCloud), then rerun.
@@ -86,7 +86,7 @@ Keywords searched: [from the script]
 
 No other NID strings. If nothing matches: `Keywords searched: … No matching cards found.`
 
-The Gap Assessment is a Pro feature. It appears only where a step2-ck-pro skill requires it: the full question walkthrough (explain-full) and the condition, drug and nextstep entries, each with its own gap rules. Free skills never run a Gap Assessment and never propose cards.
+The Gap Assessment is a Pro feature. It appears only where a step2-ck-pro skill requires it: the full question walkthrough (s2-qa-full) and the condition, drug and nextstep entries, each with its own gap rules. Free skills never run a Gap Assessment and never propose cards.
 
 ## 4. Pre-send check (silent)
 

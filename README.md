@@ -11,12 +11,12 @@ Claude never uploads your deck. Small scripts search an export of it on your own
 | Deck search + Anki block on every answer (your own cards, relevance, status, retire candidates) | ✅ | ✅ |
 | Free-form questions, mechanism-first (Step 1) or decision-first (Step 2) | ✅ | ✅ |
 | Question walkthrough | Basic: task, hop chain / decision pivot, answer, objective | Full: answer-key check, answer-choice table with trap types, Gap Assessment with proposed cards |
-| Quick modes: `/step1-full`, `/step1-mechanism`, `/step1-compare` · `/full`, `/algorithm`, `/compare` | ✅ | ✅ |
+| Quick modes: `/s1-full`, `/s1-mechanism`, `/s1-compare` · `/s2-full`, `/s2-algorithm`, `/s2-compare` | ✅ | ✅ |
 | Setup command and automatic reply check | ✅ | ✅ |
 | Entry templates: Step 1 condition, drug, physiology, anatomy, molecular · Step 2 condition, drug, nextstep, physiology | | ✅ |
 | Gap Assessment and proposed new cards | | ✅ |
-| Course material: your lecture slides and `/step1-lecture` (Step 1) | | ✅ |
-| SVG flowchart cards for Anki (`/step1-pathway`, `/flowchart`) | | ✅ |
+| Course material: your lecture slides and `/s1-lecture` (Step 1) | | ✅ |
+| SVG flowchart cards for Anki (`/s1-pathway`, `/s2-flowchart`) | | ✅ |
 
 **Get Pro:** [Patreon — link here](https://www.patreon.com/YOUR-PAGE). Subscribers get the Pro add-on files and every update.
 
@@ -28,7 +28,7 @@ Claude never uploads your deck. Small scripts search an export of it on your own
 
 ## Install
 
-**Claude desktop app:** download the `.plugin` file for your exam from this repository's **Releases** page, then install it on the **Plugins** page in Claude. In a new chat, type `/step1-setup` or `/step2-setup`.
+**Claude desktop app:** download the `.plugin` file for your exam from this repository's **Releases** page, then install it on the **Plugins** page in Claude. In a new chat, type `/s1-setup` or `/s2-setup`.
 
 **Claude Code:** add this repository as a marketplace, then install:
 ```

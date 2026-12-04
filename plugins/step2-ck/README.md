@@ -1,4 +1,4 @@
-# step2-ck (free core, v2.0.1)
+# step2-ck (free core, v3.0.0)
 
 A USMLE Step 2 CK / shelf study workflow for the Claude desktop app. Each student connects their **own** AnKing deck. Nothing deck-related is bundled in the plugin.
 
@@ -6,16 +6,16 @@ A USMLE Step 2 CK / shelf study workflow for the Claude desktop app. Each studen
 
 | Part | What it does |
 |---|---|
-| step2-core | Decision-first reasoning model, deck search, Anki block, pre-send check. Used for every Step 2 reply |
-| /explain | Basic question walkthrough: task, decision pivot, the answer and why, educational objective, Anki block |
-| /full · /algorithm · /compare | Stem analysis + decision table · algorithm table only · side-by-side compare |
-| /step2-setup | Installs or updates the toolkit on the student's computer, fills in settings, runs a test |
+| s2-core | Decision-first reasoning model, deck search, Anki block, pre-send check. Used for every Step 2 reply |
+| /s2-qa | Basic question walkthrough: task, decision pivot, the answer and why, educational objective, Anki block |
+| /s2-full · /s2-algorithm · /s2-compare | Stem analysis + decision table · algorithm table only · side-by-side compare |
+| /s2-setup | Installs or updates the toolkit on the student's computer, fills in settings, runs a test |
 | Stop hook | Desktop app / Claude Code only: blocks a reply that contains cloze syntax, or NIDs when the table script wasn't run |
-| toolkit/ | The scripts copied into each student's `step2_anki` folder by /step2-setup |
+| toolkit/ | The scripts copied into each student's `step2_anki` folder by /s2-setup |
 
 ## Pro add-on (step2-ck-pro)
 
-Installed on top of this plugin. Adds the full walkthrough (answer-choice table with trap types, Gap Assessment with proposed cards), the condition, drug, nextstep and physiology entries, and `/flowchart` SVG cards. See the repository README for how to get it.
+Installed on top of this plugin. Adds the full walkthrough (answer-choice table with trap types, Gap Assessment with proposed cards), the condition, drug, nextstep and physiology entries, and `/s2-flowchart` SVG cards. See the repository README for how to get it.
 
 ## Requirements (per student)
 
@@ -26,4 +26,4 @@ Installed on top of this plugin. Adds the full walkthrough (answer-choice table 
 
 ## Updating
 
-Edit the skill files, bump `version` in `.claude-plugin/plugin.json` (and `VERSION` in the toolkit scripts if they changed), repackage. Students reinstall and run `/step2-setup`, which updates their scripts and adds new settings without touching their config values or deck export.
+Edit the skill files, bump `version` in `.claude-plugin/plugin.json` (and `VERSION` in the toolkit scripts if they changed), repackage. Students reinstall and run `/s2-setup`, which updates their scripts and adds new settings without touching their config values or deck export.

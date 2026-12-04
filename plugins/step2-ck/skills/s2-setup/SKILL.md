@@ -1,6 +1,6 @@
 ---
-name: step2-setup
-description: First-time setup and maintenance for the step2-ck workflow. Use when the student types /step2-setup, says they are new to the Step 2 plugin, asks to set up, check, update or repair their step2_anki toolkit, connect their Anki deck for Step 2, or change their Step 2 settings (current rotation/shelf, personal, retire or yield tags). Installs or updates the toolkit scripts on their computer, fills in config.json with them and runs a test search.
+name: s2-setup
+description: First-time setup and maintenance for the step2-ck workflow. Use when the student types /s2-setup, says they are new to the Step 2 plugin, asks to set up, check, update or repair their step2_anki toolkit, connect their Anki deck for Step 2, or change their Step 2 settings (current rotation/shelf, personal, retire or yield tags). Installs or updates the toolkit scripts on their computer, fills in config.json with them and runs a test search.
 ---
 
 # Step 2 setup and maintenance
@@ -9,7 +9,7 @@ This is a logistics workflow: no Anki block. Speak plainly; don't show file path
 
 The plugin carries the current toolkit in its `toolkit/` folder, two levels up from this skill's base directory (`<skill base>/../../toolkit/`): `search_deck.py`, `export_anki_step2.py`, `config.json` (defaults), `README.md`, `Refresh Step 2 Export.command`, `Refresh Step 2 Export (Windows).bat`. Read the plugin's toolkit version from the `VERSION = "…"` line in its `search_deck.py`.
 
-Run commands on the student's computer as step2-core §2 describes (device_bash when present, otherwise Bash on their own computer).
+Run commands on the student's computer as s2-core §2 describes (device_bash when present, otherwise Bash on their own computer).
 
 ## 0. Sandbox sessions
 
@@ -17,7 +17,7 @@ If the environment variable `STEP2_ANKI_DIR` is set, this is a maintainer test o
 
 ## 1. Find the toolkit folder
 
-Run the step2-core §2 locator with `info` instead of `search`.
+Run the s2-core §2 locator with `info` instead of `search`.
 - Found → note its `Toolkit version` (missing = pre-1.0), export date and Settings line, then go to step 3.
 - `NO_TOOLKIT` and no computer tools at all → tell the student this chat has to be opened in the Claude desktop app on the computer where Anki lives, then stop.
 - `NO_TOOLKIT` with computer tools → step 2.
@@ -58,4 +58,4 @@ Write the answers into `config.json` in place with a short python read-modify-wr
 
 ## 6. Test and finish
 
-Run one test search through step2-core §2 retrieval steps 2 and 4 (for example `"PE|pulmonary embol" "pregnan" "CT|V/Q"`), and show the resulting Anki table so they can see their own cards. Finish with a short summary: toolkit version, deck export date and size, and the one habit to keep (run the refresh about weekly with Anki open). Then list what they can type: /explain (or paste a question or screenshot), /full, /algorithm, /compare, or just ask a question; with the Pro add-on (step2-ck-pro) also /condition, /drug, /nextstep, /physiology and /flowchart (list these only if Pro is installed). Mention in the summary whether the Pro add-on is installed.
+Run one test search through s2-core §2 retrieval steps 2 and 4 (for example `"PE|pulmonary embol" "pregnan" "CT|V/Q"`), and show the resulting Anki table so they can see their own cards. Finish with a short summary: toolkit version, deck export date and size, and the one habit to keep (run the refresh about weekly with Anki open). Then list what they can type: /s2-qa (or paste a question or screenshot), /s2-full, /s2-algorithm, /s2-compare, or just ask a question; with the Pro add-on (step2-ck-pro) also /s2-condition, /s2-drug, /s2-nextstep, /s2-physiology and /s2-flowchart (list these only if Pro is installed). Mention in the summary whether the Pro add-on is installed.

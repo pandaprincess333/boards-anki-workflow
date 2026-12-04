@@ -1,6 +1,6 @@
 ---
-name: step1-core
-description: Use for EVERY USMLE Step 1, preclerkship, school block exam or NBME CBSE question in the student's Step 1 workflow, including free-form basic-science questions with no mode named, pasted stems, screenshots and lecture slides. Holds the mechanism-first reasoning model, the Anki deck search with search_deck_step1.py on the student's computer and the required Anki block. Every other step1-* skill builds on this one, including the Pro add-on's (step1-preclinical-pro), whose course-material and Gap Assessment rules live in its step1-pro skill. Not for Step 2 CK, shelf or clerkship management questions.
+name: s1-core
+description: Use for EVERY USMLE Step 1, preclerkship, school block exam or NBME CBSE question in the student's Step 1 workflow, including free-form basic-science questions with no mode named, pasted stems, screenshots and lecture slides. Holds the mechanism-first reasoning model, the Anki deck search with search_deck_step1.py on the student's computer and the required Anki block. Every other step1-* skill builds on this one, including the Pro add-on's (step1-preclinical-pro), whose course-material and Gap Assessment rules live in its s1-pro skill. Not for Step 2 CK, shelf or clerkship management questions.
 ---
 
 # Step 1 / preclerkship core
@@ -15,7 +15,7 @@ C. Never output cloze syntax: no double curly braces, no `c1::`, no blanks, anyw
 
 ## 1. The student's toolkit folder and settings
 
-The deck export, settings and course files live in a folder on the student's computer, normally named `step1_anki` (set up with `/step1-setup`). It holds `search_deck_step1.py`, `course_search.py`, `config.json`, `anki_step1_master.json` (several MB — never cat, open or read it) and `courses/<Block>/`.
+The deck export, settings and course files live in a folder on the student's computer, normally named `step1_anki` (set up with `/s1-setup`). It holds `search_deck_step1.py`, `course_search.py`, `config.json`, `anki_step1_master.json` (several MB — never cat, open or read it) and `courses/<Block>/`.
 
 Run every script through the computer shell: `mcp__remote-devices__device_bash` when it is present, otherwise Bash when the session runs on the student's own computer. Each call is a fresh shell, so start every call by locating the folder (the one holding the deck export wins, so a stray copy of the scripts is never used):
 
@@ -26,7 +26,7 @@ if [ -n "$STEP1_ANKI_DIR" ]; then T="$STEP1_ANKI_DIR/search_deck_step1.py"; [ -f
 Test and development override: if the environment variable `STEP1_ANKI_DIR` is set (the maintainer's test and development sessions set it to a sandbox folder), the locator uses that folder only and never searches Documents or connected folders. Students never set it.
 
 Failure handling:
-- `NO_TOOLKIT` with computer tools present: check the connected folders (get_device_info). If a `step1_anki` folder exists in Documents but isn't connected, request access to it once (device_request_folder_access), then retry. Otherwise tell the student in one line to add their step1_anki folder with + → Add folder, or to run `/step1-setup` if they have never set it up. Print no NIDs.
+- `NO_TOOLKIT` with computer tools present: check the connected folders (get_device_info). If a `step1_anki` folder exists in Documents but isn't connected, request access to it once (device_request_folder_access), then retry. Otherwise tell the student in one line to add their step1_anki folder with + → Add folder, or to run `/s1-setup` if they have never set it up. Print no NIDs.
 - No computer tools at all (the chat isn't linked to the student's computer): write exactly
   `⚠️ Anki deck not reachable — this chat isn't linked to the computer with your step1_anki folder. No NIDs listed.`
 - `NO_DECK`: tell the student in one line to run the "Refresh Step 1 Export" shortcut with Anki open.
@@ -61,7 +61,7 @@ UWorld/NBME-style reasoning always wins. If content doesn't help answer "What is
 ## 3. Course material (Pro add-on)
 
 Course-material integration (the courses/ folder, project files, 📘 source tags, course-vs-board conflicts, LECTURE mode) is part of the step1-preclinical-pro add-on.
-- If the step1-pro skill (step1-preclinical-pro) is available in this session, load it and follow its §3 whenever a reply might involve course material.
+- If the s1-pro skill (step1-preclinical-pro) is available in this session, load it and follow its §3 whenever a reply might involve course material.
 - If it isn't: course material is out of scope. Files the student attaches are still read as ordinary context for that reply, without 📘 tags or a conflicts section. If the student explicitly asks to use their course folder or slides, answer from what's attached and add one plain line, once per conversation: "Course-folder integration is part of the Step 1 Pro add-on (see the README)." Never add that line otherwise.
 
 ## 4. Searching the deck
@@ -111,7 +111,7 @@ No other NID strings (no unsuspend string, no per-relevance strings). If no card
 
 ## 6. Gap Assessment (Pro add-on)
 
-Gap Assessments and proposed new cards are part of the step1-preclinical-pro add-on. When a Pro skill requires one, follow the shared rules in the step1-pro skill's §6. Free skills never run a Gap Assessment and never propose cards.
+Gap Assessments and proposed new cards are part of the step1-preclinical-pro add-on. When a Pro skill requires one, follow the shared rules in the s1-pro skill's §6. Free skills never run a Gap Assessment and never propose cards.
 
 ## 7. Tables (Notion-ready)
 
@@ -123,23 +123,23 @@ A one-row table becomes a vertical 2-column table (Field | Content). Canonical a
 
 | Request | Skill | Plugin | Gap Assessment |
 |---|---|---|---|
-| Pasted stem, question screenshot, "explain", STEP1-EXPLAIN | step1-explain (basic) → step1-explain-full when Pro is installed | Free / Pro | Pro only |
-| STEP1-FULL | step1-full | Free | No |
-| STEP1-MECHANISM | step1-mechanism | Free | No |
-| STEP1-COMPARE | step1-compare | Free | No |
-| First-time setup, updating the toolkit, changing settings | step1-setup | Free | — |
-| Condition entry | step1-condition | Pro | Yes |
-| Drug entry | step1-drug | Pro | Yes |
-| Physiology pathway entry | step1-physiology | Pro | Yes |
-| Anatomy (structure & function) entry | step1-anatomy | Pro | Yes |
-| Molecular / biochem pathway entry | step1-molecular | Pro | Yes |
-| STEP1-LECTURE, pasted or named lecture slides / objectives | step1-lecture | Pro | No |
-| "Anki" + flowchart / diagram / pathway / visual (SVG card) | step1-pathway | Pro | No |
+| Pasted stem, question screenshot, "explain", STEP1-EXPLAIN | s1-qa (basic) → s1-qa-full when Pro is installed | Free / Pro | Pro only |
+| STEP1-FULL | s1-full | Free | No |
+| STEP1-MECHANISM | s1-mechanism | Free | No |
+| STEP1-COMPARE | s1-compare | Free | No |
+| First-time setup, updating the toolkit, changing settings | s1-setup | Free | — |
+| Condition entry | s1-condition | Pro | Yes |
+| Drug entry | s1-drug | Pro | Yes |
+| Physiology pathway entry | s1-physiology | Pro | Yes |
+| Anatomy (structure & function) entry | s1-anatomy | Pro | Yes |
+| Molecular / biochem pathway entry | s1-molecular | Pro | Yes |
+| STEP1-LECTURE, pasted or named lecture slides / objectives | s1-lecture | Pro | No |
+| "Anki" + flowchart / diagram / pathway / visual (SVG card) | s1-pathway | Pro | No |
 | No mode named | answer directly, mechanism-first, here | Free | No |
 
 Load the matching skill when the request fits one. For every entry, search the deck BEFORE writing the sections, because a retrieved mnemonic can reorder a section.
 
-When the request fits a Pro skill that isn't available in this session (the step1-preclinical-pro add-on isn't installed): give the best free answer instead (a direct, mechanism-first answer for an entry; step1-mechanism-style table for a pathway or flowchart request), end with the Anki block as usual, and add one plain line, once per conversation: "Full [condition/drug/…] entries are part of the Step 1 Pro add-on (see the README)." Don't mention Pro in any other situation.
+When the request fits a Pro skill that isn't available in this session (the step1-preclinical-pro add-on isn't installed): give the best free answer instead (a direct, mechanism-first answer for an entry; s1-mechanism-style table for a pathway or flowchart request), end with the Anki block as usual, and add one plain line, once per conversation: "Full [condition/drug/…] entries are part of the Step 1 Pro add-on (see the README)." Don't mention Pro in any other situation.
 
 ## 9. Pre-send check (silent, every reply)
 
@@ -148,4 +148,4 @@ When the request fits a Pro skill that isn't available in this session (the step
 - Zero cloze syntax anywhere, proposed cards included
 - No 🗑 retired card anywhere in the Anki block; no card in both tables
 - Hop chain named; the tested attribute (not just the diagnosis) answered
-- Pro installed and course material in scope → every course fact tagged 📘, conflicts surfaced, never silently resolved (step1-pro §3)
+- Pro installed and course material in scope → every course fact tagged 📘, conflicts surfaced, never silently resolved (s1-pro §3)

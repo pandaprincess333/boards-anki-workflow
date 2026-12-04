@@ -1,5 +1,11 @@
 # Changelog
 
+
+## step1-preclinical 4.0.0 · step2-ck 3.0.0
+- New command names: every Step 1 command starts with /s1- and every Step 2 command with /s2- (for example /s1-condition, /s2-nextstep). The question walkthrough is now /s1-qa and /s2-qa.
+- Internal skills renamed to match (s1-core, s2-core, s1-setup, s2-setup). Plain-English requests work as before.
+- Use with step1-preclinical-pro 2.0.0 / step2-ck-pro 2.0.0 or later; older Pro add-ons look for the old skill names.
+
 ## step1-preclinical 3.0.1 · step2-ck 2.0.1
 - Maintainer sandbox support: if STEP1_ANKI_DIR / STEP2_ANKI_DIR is set, deck search and setup use only that folder. No change for students.
 - step2-ck: the rotation setting is optional. With none set, Claude works out the shelf from each question and never asks; /step2-setup no longer asks for a rotation.

@@ -19,7 +19,7 @@ It is used by the **step2-ck** plugin. Each student keeps their own copy of this
    - Windows: double-click **Refresh Step 2 Export (Windows).bat**.
    - It writes `anki_step2_master.json` and `_manifest.json` into this folder.
 3. In the Claude desktop app, start a chat, choose **+ → Add folder** and pick this `step2_anki` folder.
-4. Type `/step2-setup`. Claude checks the folder and fills in `config.json` with you: your retire tags, your own yield tags.
+4. Type `/s2-setup`. Claude checks the folder and fills in `config.json` with you: your retire tags, your own yield tags.
 5. Test it: ask any Step 2 question. The reply should end with an "🗂 Anki" table of your own cards.
 
 ## Keeping it fresh
