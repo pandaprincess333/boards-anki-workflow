@@ -8,6 +8,6 @@ for d in plugins/*/; do
   v=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['version'])" "$d/.claude-plugin/plugin.json")
   out="dist/$n-$v.plugin"
   rm -f "$out"
-  (cd "$d" && zip -qr "../../$out" . -x "*.DS_Store")
+  (cd "$d" && zip -qr "../../$out" . -x "*.DS_Store" -x "*__pycache__*" -x "*.pyc")
   echo "built $out"
 done

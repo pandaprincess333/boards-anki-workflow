@@ -6,3 +6,5 @@ _manifest*.json
 !plugins/*/toolkit/courses/
 dist/
 .DS_Store
+__pycache__/
+*.pyc
