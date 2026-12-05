@@ -69,6 +69,19 @@ TEXT_MAX = 1500
 AK_TIERS = {"1-highyield": "high", "2-relativelyhighyield": "high",
             "3-highyield-temporary": "mid", "4-loweryield": "low", "5-lowyield": "low"}
 
+
+def anking_yield(tags):
+    """AnKing-native yield (ignores personal override tags) -> record key "ya"."""
+    low = [t.lower() for t in tags if t.lower().startswith("#ak_")]
+    tiers = [AK_TIERS[t.split("::")[-1]] for t in low if t.split("::")[-1] in AK_TIERS]
+    if tiers:
+        return "high" if "high" in tiers else ("mid" if "mid" in tiers else "low")
+    if any(t.startswith("#ak_step2_v12::!shelf::#cards_anking_did") for t in low):
+        return "high"
+    if any(t.startswith("#ak_step2_v12::!shelf::#cards_anking_skipped") for t in low):
+        return "low"
+    return ""
+
 DEFAULT_CONFIG = {
     "current_rotation": "",
     "personal_tag_prefix": "",
@@ -301,6 +314,7 @@ def build(notes, state, cfg):
         else:
             st = "new"
         rec = {"n": str(nid), "t": text, "s": src, "y": y, "st": st}
+        rec["ya"] = anking_yield(n["tags"])
         if extra:
             rec["x"] = extra
         if sh:

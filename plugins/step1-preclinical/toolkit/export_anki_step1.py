@@ -72,6 +72,18 @@ OTHER_AK = ("#ak_step2_v12", "#ak_step3_v12")
 AK_TIERS = {"1-highyield": "high", "2-relativelyhighyield": "high",
             "3-highyield-temporary": "mid", "4-loweryield": "low", "5-lowyield": "low"}
 
+
+def anking_yield(tags):
+    """AnKing-native yield (ignores personal override tags) -> record key "ya"."""
+    tiers = []
+    for t in tags:
+        p = t.lower().split("::")
+        if p[0] == "#ak_step1_v12" and len(p) > 2 and p[1] == "#low/highyield" and p[2] in AK_TIERS:
+            tiers.append(AK_TIERS[p[2]])
+    if tiers:
+        return "high" if "high" in tiers else ("mid" if "mid" in tiers else "low")
+    return ""
+
 RESOURCES = [  # (tag segment after #AK_Step1_v12::, code)
     ("#firstaid", "fa"), ("#uworld", "uw"), ("#nbme", "nb"), ("#pathoma", "pa"),
     ("#sketchypharm", "sp"), ("#sketchymicro", "sm"), ("#sketchy", "sk"),
@@ -358,6 +370,7 @@ def build(notes, state, cfg):
         else:
             st = "new"
         rec = {"n": str(nid), "t": text, "s": src, "y": y, "st": st}
+        rec["ya"] = anking_yield(n["tags"])
         if extra:
             rec["x"] = extra
         if res:
