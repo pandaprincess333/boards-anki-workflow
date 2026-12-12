@@ -1,6 +1,6 @@
 ---
 name: s2-core
-description: Use for EVERY Step 2 CK, shelf exam or USMLE-style medical question in the student's study workflow (diagnosis, next best step, management, drugs, tests, ethics/legal, a pasted vignette, or any reply that contains medical content), including free-form questions with no mode named. Holds the decision-first reasoning model, the Anki deck search with search_deck.py on the student's own computer, and the required Anki block. Not for Step 1, preclerkship or school block-exam questions (the step1-preclinical plugin handles those). The free mode skills (s2-qa, s2-full, s2-algorithm, s2-compare) and the step2-ck-pro add-on's skills (s2-qa-full, s2-condition, s2-drug, s2-nextstep, s2-physiology, s2-flowchart) build on this one; s2-setup installs and configures the toolkit.
+description: Use for EVERY Step 2 CK, shelf exam or USMLE-style medical question in the student's study workflow (diagnosis, next best step, management, drugs, tests, ethics/legal, a pasted vignette, or any reply that contains medical content), including free-form questions with no mode named. Holds the decision-first reasoning model, the Anki deck search with search_deck.py on the student's own computer, and the required Anki block. Not for Step 1, preclerkship or school block-exam questions (the step1-preclinical plugin handles those). The free mode skills (s2-qa, s2-full, s2-algorithm, s2-compare) and the step2-ck-pro add-on's skills (s2-qa-full, s2-condition, s2-drug, s2-nextstep, s2-physiology, s2-anatomy, s2-procedure, s2-criteria, s2-flowchart) build on this one; s2-setup installs and configures the toolkit.
 ---
 
 # Step 2 CK core: reasoning + Anki block
@@ -30,9 +30,9 @@ Cut anything that doesn't help answer "What is the next best step?" or "Why is t
 
 Tables (Notion-ready): plain Markdown, single-line cells, logic scenario → decision → action → rationale. A one-row table becomes a vertical Field | Content table. Don't repeat an existing canonical table unless updating it.
 
-When no mode is named, answer directly, decision-first, then the Anki block. When the request is an entry ("condition entry", "drug entry", "nextstep", "physiology pathway") or an SVG flowchart, load that skill; its template overrides the general table rules here.
+When no mode is named, answer directly, decision-first, then the Anki block. When the request is an entry ("condition entry", "drug entry", "nextstep", "physiology pathway", "anatomy entry", "procedure / test entry", "score / criteria entry") or an SVG flowchart, load that skill; its template overrides the general table rules here.
 
-Free vs Pro: the free step2-ck plugin has s2-core, s2-qa (basic), s2-full, s2-algorithm, s2-compare and s2-setup. The step2-ck-pro add-on adds s2-qa-full, s2-condition, s2-drug, s2-nextstep, s2-physiology and s2-flowchart. When the request fits a Pro skill that isn't available in this session, give the best free answer instead (a direct, decision-first answer, or an algorithm table for a flowchart request), end with the Anki block as usual, and add one plain line, once per conversation: "Full [condition/drug/…] entries are part of the Step 2 Pro add-on (see the README)." Don't mention Pro in any other situation.
+Free vs Pro: the free step2-ck plugin has s2-core, s2-qa (basic), s2-full, s2-algorithm, s2-compare, s2-setup and s2-help (/s2-help lists every command; it is a logistics reply with no Anki block). The step2-ck-pro add-on adds s2-qa-full, s2-condition, s2-drug, s2-nextstep, s2-physiology, s2-anatomy, s2-procedure, s2-criteria and s2-flowchart. When the request fits a Pro skill that isn't available in this session, give the best free answer instead (a direct, decision-first answer, or an algorithm table for a flowchart request), end with the Anki block as usual, and add one plain line, once per conversation: "Full [condition/drug/…] entries are part of the Step 2 Pro add-on (see the README)." Don't mention Pro in any other situation.
 
 ## 2. Searching the deck
 
@@ -86,7 +86,7 @@ Keywords searched: [from the script]
 
 No other NID strings. If nothing matches: `Keywords searched: … No matching cards found.`
 
-The Gap Assessment is a Pro feature. It appears only where a step2-ck-pro skill requires it: the full question walkthrough (s2-qa-full) and the condition, drug and nextstep entries, each with its own gap rules. Free skills never run a Gap Assessment and never propose cards.
+The Gap Assessment is a Pro feature. It appears only where a step2-ck-pro skill requires it: the full question walkthrough (s2-qa-full) and the condition, drug, nextstep, anatomy, procedure and criteria entries, each with its own gap rules. Free skills never run a Gap Assessment and never propose cards.
 
 ## 4. Pre-send check (silent)
 

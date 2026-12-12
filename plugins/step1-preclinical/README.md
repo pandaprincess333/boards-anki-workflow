@@ -13,9 +13,11 @@ A USMLE Step 1 / preclerkship study workflow for the Claude desktop app. Each st
 | Stop hook | Desktop app / Claude Code only: blocks a reply that contains cloze syntax, or NIDs when the table script wasn't run |
 | toolkit/ | The scripts copied into each student's `step1_anki` folder by /s1-setup |
 
+Type `/s1-help` for a list of every command, what it outputs and the built-in features (`/s1-help <command>` for details).
+
 ## Pro add-on (step1-preclinical-pro)
 
-Installed on top of this plugin. Adds the full walkthrough (answer-key check, answer-choice table, Gap Assessment with proposed cards), the condition, drug, physiology, anatomy and molecular entries, course-material integration and `/s1-lecture`, and `/s1-pathway` SVG cards. See the repository README for how to get it.
+Installed on top of this plugin. Adds the full walkthrough (answer-key check, answer-choice table, Gap Assessment with proposed cards), the condition, drug, physiology, anatomy, molecular and procedure/testing-modality entries, course-material integration and `/s1-lecture`, and `/s1-pathway` SVG cards. See the repository README for how to get it.
 
 ## Requirements (per student)
 

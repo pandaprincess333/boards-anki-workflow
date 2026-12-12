@@ -128,11 +128,13 @@ A one-row table becomes a vertical 2-column table (Field | Content). Canonical a
 | STEP1-MECHANISM | s1-mechanism | Free | No |
 | STEP1-COMPARE | s1-compare | Free | No |
 | First-time setup, updating the toolkit, changing settings | s1-setup | Free | — |
+| /s1-help, "what commands are there", "which command for X" | s1-help (no Anki block) | Free | — |
 | Condition entry | s1-condition | Pro | Yes |
 | Drug entry | s1-drug | Pro | Yes |
 | Physiology pathway entry | s1-physiology | Pro | Yes |
 | Anatomy (structure & function) entry | s1-anatomy | Pro | Yes |
 | Molecular / biochem pathway entry | s1-molecular | Pro | Yes |
+| Procedure / test / testing-modality entry | s1-procedure | Pro | Yes |
 | STEP1-LECTURE, pasted or named lecture slides / objectives | s1-lecture | Pro | No |
 | "Anki" + flowchart / diagram / pathway / visual (SVG card) | s1-pathway | Pro | No |
 | No mode named | answer directly, mechanism-first, here | Free | No |

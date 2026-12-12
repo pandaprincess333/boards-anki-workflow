@@ -13,9 +13,11 @@ A USMLE Step 2 CK / shelf study workflow for the Claude desktop app. Each studen
 | Stop hook | Desktop app / Claude Code only: blocks a reply that contains cloze syntax, or NIDs when the table script wasn't run |
 | toolkit/ | The scripts copied into each student's `step2_anki` folder by /s2-setup |
 
+Type `/s2-help` for a list of every command, what it outputs and the built-in features (`/s2-help <command>` for details).
+
 ## Pro add-on (step2-ck-pro)
 
-Installed on top of this plugin. Adds the full walkthrough (answer-choice table with trap types, Gap Assessment with proposed cards), the condition, drug, nextstep and physiology entries, and `/s2-flowchart` SVG cards. See the repository README for how to get it.
+Installed on top of this plugin. Adds the full walkthrough (answer-choice table with trap types, Gap Assessment with proposed cards), the condition, drug, nextstep, physiology, anatomy, procedure/testing-modality and score/criteria entries, and `/s2-flowchart` SVG cards. See the repository README for how to get it.
 
 ## Requirements (per student)
 
