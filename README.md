@@ -1,59 +1,104 @@
-# Boards Anki Workflow for Claude and ChatGPT
+# Boards Anki Workflow
 
-Free study workflows for **USMLE Step 1 / preclerkship** and **Step 2 CK / shelf exams**. Your AI assistant answers questions the way UWorld and NBME test them, and ends every medical answer with a table of the matching cards from **your own** AnKing deck, ready to unsuspend.
+Free USMLE study helpers for **Step 1 / preclerkship** and **Step 2 CK / shelf exams**. Ask a question or paste a practice question, and your AI assistant explains it the way UWorld and NBME test it, then lists the matching cards from **your own** AnKing deck so you know what to unsuspend.
 
-Your deck never gets uploaded. Small scripts search an export of it on your own computer and read only the matching cards.
+Your deck never leaves your computer: small scripts on your computer search a copy of it and show only the matching cards.
 
-## Choose your platform
+## Which one do you use?
 
-| | Claude | ChatGPT / Codex |
-|---|---|---|
-| Editions | Step 1: **step1-preclinical 4.2.0** · Step 2: **step2-ck 3.2.0** | **Step 1 Preclinical Lite 3.2.1** · **Step 2 CK Lite 2.2.1** |
-| Runs in | Claude desktop app (paid Claude plan) or Claude Code | Codex in the ChatGPT desktop app |
-| Pro add-on | Available ([below](#whats-free-and-whats-pro)) | Not in this repository |
-| Install | [Install on Claude](#install-on-claude) | [Install on ChatGPT](#install-on-chatgpt--codex) |
-| Maintained by | Vivian | johntitor1048596 (adapted from the Claude editions) |
+| I study with… | Step 1 | Step 2 CK | Then |
+|---|---|---|---|
+| **Claude** (desktop app) | [⬇ Download Step 1 for Claude](https://github.com/pandaprincess333/boards-anki-workflow/releases/latest/download/Step1-Free-for-Claude.plugin) | [⬇ Download Step 2 for Claude](https://github.com/pandaprincess333/boards-anki-workflow/releases/latest/download/Step2-Free-for-Claude.plugin) | [Set up on Claude ↓](#set-up-on-claude) |
+| **ChatGPT** (desktop app, Codex) | [ChatGPT downloads](https://github.com/pandaprincess333/boards-anki-workflow/releases?q=chatgpt&expanded=true) | [ChatGPT downloads](https://github.com/pandaprincess333/boards-anki-workflow/releases?q=chatgpt&expanded=true) | [Set up on ChatGPT ↓](#set-up-on-chatgpt) |
 
-The two platforms are maintained separately. The ChatGPT Lite editions are adapted from earlier Claude versions (step1-preclinical 3.0.0 and step2-ck 2.0.0), so their commands and features differ from the current Claude editions.
-
-## What you need (both platforms)
-
-- **Anki** with the **AnKing deck (v12)** and the **AnkiConnect** add-on (code `2055492159`)
-- **Python 3**
-- Your assistant's desktop app on the same computer as Anki
+Studying for both exams? Download both files for your assistant. Each exam works on its own.
 
 ---
 
-## Claude
+## Before you start (both assistants, about 10 minutes)
 
-### What's free and what's Pro
+1. **Anki on your computer** (not only on your phone), with the **AnKing deck (v12)**.
+2. **The AnkiConnect add-on.** In Anki: **Tools → Add-ons → Get Add-ons**, type `2055492159`, click **OK**, then quit and reopen Anki.
+   *You should see:* "AnkiConnect" in the list under **Tools → Add-ons**.
+3. **Python 3.**
+   - **Mac:** usually already there. If it isn't, the first refresh makes macOS offer to install "command line developer tools": click **Install**, wait, then run the refresh again.
+   - **Windows:** install it from [python.org](https://www.python.org/downloads/). On the first installer screen, tick **"Add python.exe to PATH"**.
+4. **Leave Anki open** while you set up.
 
-| Feature | Free | Pro |
+---
+
+## Set up on Claude
+
+You need the **Claude desktop app** (Mac or Windows) on a paid Claude plan.
+
+| | Step 1 | Step 2 CK |
 |---|---|---|
-| Deck search + Anki block on every answer (your own cards, relevance, status, retire candidates) | ✅ | ✅ |
-| Free-form questions, mechanism-first (Step 1) or decision-first (Step 2) | ✅ | ✅ |
-| Question walkthrough | Basic: task, hop chain / decision pivot, answer, objective | Full: answer-key check, answer-choice table with trap types, Gap Assessment with proposed cards |
-| Quick modes: `/s1-full`, `/s1-mechanism`, `/s1-compare` · `/s2-full`, `/s2-algorithm`, `/s2-compare` | ✅ | ✅ |
-| Command help: `/s1-help`, `/s2-help` | ✅ | ✅ |
-| Setup command and automatic reply check | ✅ | ✅ |
-| Entry templates: Step 1 condition, drug, physiology, anatomy, molecular, procedure · Step 2 condition, drug, nextstep, physiology, anatomy, procedure, criteria | | ✅ |
-| Multi-drug regimen tables in drug entries | | ✅ |
-| Gap Assessment and proposed new cards | | ✅ |
-| Course material: your lecture slides and `/s1-lecture` (Step 1) | | ✅ |
-| SVG flowchart cards for Anki (`/s1-pathway`, `/s2-flowchart`) | | ✅ |
+| File you downloaded | `Step1-Free-for-Claude.plugin` | `Step2-Free-for-Claude.plugin` |
+| Setup command | `/s1-setup` | `/s2-setup` |
+| Folder it creates in Documents | `step1_anki` | `step2_anki` |
+| Refresh shortcut in that folder | **Refresh Step 1 Export** | **Refresh Step 2 Export** |
+| List of commands | `/s1-help` | `/s2-help` |
 
-**Get Pro:** [Patreon — link here](https://www.patreon.com/YOUR-PAGE). Subscribers get the Pro add-on files and every update. Pro 2.2.0 needs the free step1-preclinical 4.2.0 / step2-ck 3.2.0.
+1. **Install the file.** In the Claude desktop app, open **Plugins** in the sidebar (called **Customize** in some versions) and install the file you downloaded.
+   *You should see:* a plugin named **step1-preclinical** (Step 1) or **step2-ck** (Step 2), switched on.
+2. **Start a new chat and type the setup command** (`/s1-setup` or `/s2-setup`).
+3. **Allow the folder.** Claude asks to use your **Documents** folder so it can create the `step1_anki` / `step2_anki` folder. Click **Allow**.
+4. **Run the refresh once,** with Anki open. Open that folder in Documents and double-click **Refresh Step 1 Export** (or **Step 2**).
+   - **Mac, first time only:** macOS may say it can't be opened. Right-click the file → **Open** → **Open**.
+   - **Windows:** double-click the file ending in **(Windows)**.
 
-### Install on Claude
+   *You should see:* a window that says **"Wrote … notes"** and ends with **"Done"**. Then tell Claude "done".
+5. **Answer Claude's few questions** (your current block or rotation, and any personal tags). Skip anything you don't use.
+   *You should see:* a test table of **your own** Anki cards. You're set up.
 
-**Claude desktop app** (Mac or Windows, paid Claude plan):
+**Every day:** ask questions in a normal chat, or paste a practice question or screenshot. Every answer ends with a table of your matching cards.
+**Once a week:** run the refresh again (step 4) so new reviews and unsuspends show up.
+**Updating:** download the new file from the links above and install it the same way. It replaces the old one. Run the setup command once if the release notes say so.
 
-1. Open this repository's [Releases](https://github.com/pandaprincess333/boards-anki-workflow/releases) page and download the newest `.plugin` file for your exam: `step1-preclinical-4.2.0.plugin` and/or `step2-ck-3.2.0.plugin`. (Releases starting with `chatgpt-` are the ChatGPT editions.)
-2. In Claude, open **Plugins** and install the file. A newer file replaces the older version.
-3. Start a new chat and type `/s1-setup` or `/s2-setup`. Setup installs the search toolkit, connects your Anki deck and runs a test search.
-4. Type `/s1-help` or `/s2-help` to see every command.
+### Pro (optional)
 
-**Claude Code:**
+<!-- Remove this block until the Patreon page is live. -->
+Pro adds full question walkthroughs with answer-choice tables, structured entries (condition, drug, physiology, anatomy, molecular and procedure for Step 1; condition, drug, next step, physiology, anatomy, procedure and criteria for Step 2), Gap Assessments with proposed new cards, lecture breakdowns and flowchart cards. **Get Pro:** [Patreon](https://www.patreon.com/YOUR-PAGE). You install the Pro file the same way, after the free one.
+
+---
+
+## Set up on ChatGPT
+
+You need the **ChatGPT desktop app** with **Codex**.
+
+1. **Download** the ZIP for your exam from the [ChatGPT downloads](https://github.com/pandaprincess333/boards-anki-workflow/releases?q=chatgpt&expanded=true).
+2. **Follow the setup guide for your exam,** five steps with a prompt you copy and paste:
+   - [Step 1 for ChatGPT: setup guide](./chatgpt/Step1-Preclinical-Lite-ChatGPT-Plugin/README.md)
+   - [Step 2 for ChatGPT: setup guide](./chatgpt/Step2-CK-Lite-ChatGPT-Plugin/README.md)
+
+The ChatGPT editions are maintained separately by johntitor1048596. Their commands differ from the Claude ones; type `/help` to see them. Overview and troubleshooting: [ChatGPT guide](./chatgpt/README.md).
+
+---
+
+## Words you'll see
+
+| Word | Meaning |
+|---|---|
+| **Plugin** | The file you install in your assistant's desktop app |
+| **Refresh / export** | A copy of your deck that the search reads. Refresh it weekly |
+| **Anki table / Anki block** | The list of your matching cards at the end of each answer |
+| **NID** | A card's ID. Each table ends with a `nid:` search line: paste it into Anki's **Browse** to find those cards |
+| **Free / Pro** | Free is everything on this page. Pro is the optional paid add-on |
+
+## Help
+
+- **"Plugin not loaded" or no Anki table:** check the plugin is switched on, start a new chat, and run the setup command again.
+- **A ⚠️ STALE line under the table:** your export is more than a week old. Run the refresh.
+- **"No AnKing notes found":** Anki was open on a profile without the AnKing deck. Switch profiles and refresh.
+- Step-by-step guides with pictures (Claude): [Step 1 guide](docs/Step1%20Claude%20Workflow%20Setup%20Guide.pdf) · [Step 2 guide](docs/Step2%20Claude%20Workflow%20Setup%20Guide.pdf)
+- Still stuck? [Open an issue](https://github.com/pandaprincess333/boards-anki-workflow/issues/new) and describe what you see (never attach your deck export).
+
+---
+
+<details>
+<summary><b>Advanced: Claude Code, versions, repository layout, contributing</b></summary>
+
+### Claude Code
 
 ```
 /plugin marketplace add pandaprincess333/boards-anki-workflow
@@ -61,50 +106,39 @@ The two platforms are maintained separately. The ChatGPT Lite editions are adapt
 /plugin install step2-ck@boards-anki-workflow
 ```
 
-**Updating:** install the newer `.plugin` file the same way (or run `/plugin marketplace update boards-anki-workflow` in Claude Code), then run `/s1-setup` or `/s2-setup` once if the release notes say so.
+Update with `/plugin marketplace update boards-anki-workflow`.
 
-Step-by-step setup and usage guides are in [`docs/`](docs/). Every change is listed in the [CHANGELOG](CHANGELOG.md).
+### Versions
 
----
-
-## ChatGPT / Codex
-
-| Edition | Version | Guide and setup prompt |
+| Edition | Current version | Plugin ID |
 |---|---|---|
-| Step 1 Preclinical Lite | 3.2.1 | [Step 1 guide](./chatgpt/Step1-Preclinical-Lite-ChatGPT-Plugin/README.md) |
-| Step 2 CK Lite | 2.2.1 | [Step 2 CK guide](./chatgpt/Step2-CK-Lite-ChatGPT-Plugin/README.md) |
+| Step 1 for Claude (free) | 4.2.0 | `step1-preclinical` |
+| Step 2 for Claude (free) | 3.2.0 | `step2-ck` |
+| Step 1 for ChatGPT (free) | 3.2.1 (adapted from Claude 3.0.0) | `step1-preclinical` (ChatGPT catalog) |
+| Step 2 for ChatGPT (free) | 2.2.1 (adapted from Claude 2.0.0) | `step2-ck` (ChatGPT catalog) |
 
-### Install on ChatGPT / Codex
+Version numbers are separate per assistant, so a ChatGPT number isn't comparable to a Claude one. Every change: [CHANGELOG](CHANGELOG.md) (Claude) · [ChatGPT changelog](chatgpt/CHANGELOG.md).
 
-1. **Download the Lite ZIP** for your exam from [Releases](https://github.com/pandaprincess333/boards-anki-workflow/releases) (the releases whose tags start with `chatgpt-`; the first ChatGPT downloads are pending publication).
-2. **Extract the whole ZIP into Downloads,** keeping the hidden `.agents` folder. Don't register this whole repository in Codex: that selects the Claude plugins instead.
-3. **Prepare Anki:** Python 3, desktop Anki with your AnKing v12 profile open, AnkiConnect installed.
-4. **In Codex, create a local project named Step Study** and paste the setup prompt from your edition's guide.
-5. **Check** that the Lite plugin is enabled and the export has a positive note count. Use `/help` for commands and `/updateanki` to refresh.
-
-Full instructions, commands and troubleshooting: [ChatGPT installation guide](./chatgpt/README.md).
-
----
-
-## Repository layout
+### Repository layout
 
 | Path | What it is |
 |---|---|
-| `plugins/step1-preclinical/` | Claude: Step 1 free core plugin (skills, hook, toolkit scripts) |
-| `plugins/step2-ck/` | Claude: Step 2 free core plugin |
-| `.claude-plugin/marketplace.json` | Claude Code marketplace catalog |
-| `docs/` | Claude setup & usage guides (PDF) |
-| `scripts/build.sh` | Packages each Claude plugin into `dist/<name>-<version>.plugin` |
-| `chatgpt/` | ChatGPT / Codex Lite editions, their guide, changelog and contributor rules |
-| `AGENTS.md` | Repository rules for ChatGPT / Codex contributors |
+| `plugins/step1-preclinical/`, `plugins/step2-ck/` | Claude free plugins (skills, reply check, search scripts) |
+| `.claude-plugin/marketplace.json` | Claude Code catalog |
+| `docs/` | Claude setup guides (PDF) |
+| `scripts/build.sh` | Packages each Claude plugin |
+| `chatgpt/` | ChatGPT / Codex editions, guide, changelog and contributor rules |
+| `AGENTS.md` | Rules for ChatGPT / Codex contributors |
 
-## Contributing
+### Contributing
 
-Issues and pull requests are welcome for the free editions: bug reports, better search synonyms, clearer instructions. Branch from `dev` and open pull requests into `dev`. ChatGPT changes stay in `chatgpt/` (see [AGENTS.md](AGENTS.md)). Please don't include anyone's deck export, review data, question-bank text or faculty slides.
+Bug reports and pull requests are welcome: better search synonyms, clearer instructions. Branch from `dev` and open pull requests into `dev`; ChatGPT changes stay in `chatgpt/` (see [AGENTS.md](AGENTS.md)). Never include anyone's deck export, review data, question-bank text or faculty slides.
+
+</details>
 
 ## License
 
-Code (scripts, hooks, launchers) is MIT. Instructions, templates and docs are CC BY-NC-SA 4.0: free to use and adapt, not to sell. This applies to both the Claude and ChatGPT editions. See [LICENSE](LICENSE).
+Code (scripts, hooks, launchers) is MIT. Instructions, templates and docs are CC BY-NC-SA 4.0: free to use and adapt, not to sell. Applies to both the Claude and ChatGPT editions. See [LICENSE](LICENSE).
 
 ## Disclaimer
 
