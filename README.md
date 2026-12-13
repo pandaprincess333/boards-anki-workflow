@@ -64,14 +64,14 @@ Pro adds full question walkthroughs with answer-choice tables, structured entrie
 
 ## Set up on ChatGPT
 
-You need the **ChatGPT desktop app** with **Codex**.
+You need the **ChatGPT desktop app** and its **Codex** mode: setup doesn't work in a regular ChatGPT chat or on chatgpt.com. Setup takes about 10 minutes.
 
-1. **Download** the ZIP for your exam from the [ChatGPT downloads](https://github.com/pandaprincess333/boards-anki-workflow/releases?q=chatgpt&expanded=true).
-2. **Follow the setup guide for your exam,** five steps with a prompt you copy and paste:
+1. **Download** the ZIP for your exam from the [ChatGPT downloads](https://github.com/pandaprincess333/boards-anki-workflow/releases?q=chatgpt&expanded=true): `Step1-Preclinical-Lite-ChatGPT-Plugin.zip` and/or `Step2-CK-Lite-ChatGPT-Plugin.zip`.
+2. **Follow the setup guide for your exam.** It walks you through unzipping into Downloads, creating a **Step Study** project in **Codex** and pasting one setup prompt:
    - [Step 1 for ChatGPT: setup guide](./chatgpt/Step1-Preclinical-Lite-ChatGPT-Plugin/README.md)
-   - [Step 2 for ChatGPT: setup guide](./chatgpt/Step2-CK-Lite-ChatGPT-Plugin/README.md)
+   - [Step 2 CK for ChatGPT: setup guide](./chatgpt/Step2-CK-Lite-ChatGPT-Plugin/README.md)
 
-The ChatGPT editions are maintained separately by johntitor1048596. Their commands differ from the Claude ones; type `/help` to see them. Overview and troubleshooting: [ChatGPT guide](./chatgpt/README.md).
+In ChatGPT the plugins are called **Step 1 Preclinical Lite** and **Step 2 CK Lite** ("Lite" = free). Studying for both exams? Unzip both ZIPs first, then follow either guide: see [Studying for both exams](./chatgpt/README.md#studying-for-both-exams). The ChatGPT editions have their own commands; type `/help` in ChatGPT to see them.
 
 ---
 
@@ -79,15 +79,15 @@ The ChatGPT editions are maintained separately by johntitor1048596. Their comman
 
 | What you want | Claude · Step 1 | Claude · Step 2 CK | ChatGPT | What you get |
 |---|---|---|---|---|
-| **Walk through a practice question** | `/s1-qa`, or just paste the question or a screenshot | `/s2-qa`, or just paste it | `/explain`, or upload a screenshot | What the question is really asking, the key clue (Step 1: the chain of reasoning · Step 2: the decision point), the answer and why, and the takeaway to remember |
+| **Walk through a practice question** | `/s1-qa`, or just paste the question or a screenshot | `/s2-qa`, or just paste it | Step 1: `/step1-explain` · Step 2: `/explain`, or upload a screenshot | What the question is really asking, the key clue (Step 1: the chain of reasoning · Step 2: the decision point), the answer and why, and the takeaway to remember |
 | **Ask anything** | Just type | Just type | Just type | A direct answer: mechanism first for Step 1, next-step decision first for Step 2 |
-| **Deep dive on a topic or question** | `/s1-full` | `/s2-full` | `/step1-full` · `/full` | Step 1: decoding the stem, the reasoning chain, the mechanism and a summary table · Step 2: stem analysis, reasoning and a decision table |
+| **Deep dive on a topic or question** | `/s1-full` | `/s2-full` | Step 1: `/step1-full` · Step 2: `/full` | Step 1: decoding the stem, the reasoning chain, the mechanism and a summary table · Step 2: stem analysis, reasoning and a decision table |
 | **Just the mechanism** | `/s1-mechanism` | — | `/step1-mechanism` | The cause → effect chain as one table |
 | **Workup or management algorithm** | — | `/s2-algorithm` | `/algorithm` | The algorithm as a step-by-step table |
-| **Tell look-alikes apart** | `/s1-compare` | `/s2-compare` | `/compare` | A side-by-side table of the differences that get tested |
+| **Tell look-alikes apart** | `/s1-compare` | `/s2-compare` | Step 1: `/step1-compare` · Step 2: `/compare` | A side-by-side table of the differences that get tested |
 | **Your own Anki cards, every time** | Automatic | Automatic | Automatic | Every answer ends with a table of the matching cards from **your** AnKing deck and one search line to paste into Anki's **Browse**, so you know exactly what to unsuspend |
 | **See all commands** | `/s1-help` | `/s2-help` | `/help` | Every command, and which one to use for what |
-| **Setup and weekly refresh** | `/s1-setup` | `/s2-setup` | `/step1-setup` · `/step2-setup` · `/updateanki` | Installs the small search scripts, connects your deck, and keeps your card list fresh |
+| **Setup and weekly refresh** | `/s1-setup` | `/s2-setup` | `/step1-setup` · `/step2-setup` · weekly `/updateanki` | Installs the small search scripts, connects your deck, and keeps your card list fresh |
 
 Pro (Claude, optional) adds full walkthroughs with answer-choice tables, structured entries and proposed new cards: see [Pro](#pro-optional). ChatGPT commands belong to the separately maintained ChatGPT editions; type `/help` there for the current list.
 
@@ -132,8 +132,8 @@ Update with `/plugin marketplace update boards-anki-workflow`.
 |---|---|---|
 | Step 1 for Claude (free) | 4.2.0 | `step1-preclinical` |
 | Step 2 for Claude (free) | 3.2.0 | `step2-ck` |
-| Step 1 for ChatGPT (free) | 3.2.1 (adapted from Claude 3.0.0) | `step1-preclinical` (ChatGPT catalog) |
-| Step 2 for ChatGPT (free) | 2.2.1 (adapted from Claude 2.0.0) | `step2-ck` (ChatGPT catalog) |
+| Step 1 for ChatGPT (free): Step 1 Preclinical Lite | 3.2.1 (adapted from Claude 3.0.0) | `step1-preclinical` (ChatGPT catalog `boards-anki-step1-preclinical`) |
+| Step 2 for ChatGPT (free): Step 2 CK Lite | 2.2.1 (adapted from Claude 2.0.0) | `step2-ck` (ChatGPT catalog `boards-anki-step2-ck`) |
 
 Version numbers are separate per assistant, so a ChatGPT number isn't comparable to a Claude one. Every change: [CHANGELOG](CHANGELOG.md) (Claude) · [ChatGPT changelog](chatgpt/CHANGELOG.md).
 
