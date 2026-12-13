@@ -1,5 +1,10 @@
 # Changelog
 
+## step1-preclinical 4.2.0 · step2-ck 3.2.0
+- New /s1-help and /s2-help: lists every command, what it outputs and the built-in features. Add a command or topic for details (for example /s2-help criteria, /s2-help settings).
+- Core skills now know the new Pro entries (step1-preclinical: procedure; step2-ck: anatomy, procedure, criteria) and send those requests to them when the Pro add-on is installed.
+- Deck export: each card record now also stores AnKing's own yield tier, ignoring personal override tags. Nothing uses it yet, so there's no need to re-export your deck.
+- Builds no longer include Python cache files.
 
 ## step1-preclinical 4.0.0 · step2-ck 3.0.0
 - New command names: every Step 1 command starts with /s1- and every Step 2 command with /s2- (for example /s1-condition, /s2-nextstep). The question walkthrough is now /s1-qa and /s2-qa.
