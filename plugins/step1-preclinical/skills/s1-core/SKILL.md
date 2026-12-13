@@ -1,6 +1,6 @@
 ---
 name: s1-core
-description: Use for EVERY USMLE Step 1, preclerkship, school block exam or NBME CBSE question in the student's Step 1 workflow, including free-form basic-science questions with no mode named, pasted stems, screenshots and lecture slides. Holds the mechanism-first reasoning model, the Anki deck search with search_deck_step1.py on the student's computer and the required Anki block. Every other step1-* skill builds on this one, including the Pro add-on's (step1-preclinical-pro), whose course-material and Gap Assessment rules live in its s1-pro skill. Not for Step 2 CK, shelf or clerkship management questions.
+description: Use for EVERY USMLE Step 1, preclerkship, school block exam or NBME CBSE question in the student's Step 1 workflow, including free-form basic-science questions with no mode named, pasted stems, screenshots and lecture slides, and a Pro command (/s1-condition, /s1-drug, …) typed when the Pro add-on isn't installed. Holds the mechanism-first reasoning model, the Anki deck search with search_deck_step1.py on the student's computer and the required Anki block. Every other step1-* skill builds on this one, including the Pro add-on's (step1-preclinical-pro), whose course-material and Gap Assessment rules live in its s1-pro skill. Not for Step 2 CK, shelf or clerkship management questions.
 ---
 
 # Step 1 / preclerkship core
@@ -141,7 +141,7 @@ A one-row table becomes a vertical 2-column table (Field | Content). Canonical a
 
 Load the matching skill when the request fits one. For every entry, search the deck BEFORE writing the sections, because a retrieved mnemonic can reorder a section.
 
-When the request fits a Pro skill that isn't available in this session (the step1-preclinical-pro add-on isn't installed): give the best free answer instead (a direct, mechanism-first answer for an entry; s1-mechanism-style table for a pathway or flowchart request), end with the Anki block as usual, and add one plain line, once per conversation: "Full [condition/drug/…] entries are part of the Step 1 Pro add-on (see the README)." Don't mention Pro in any other situation.
+When the request fits a Pro skill that isn't available in this session (the step1-preclinical-pro add-on isn't installed): give the best free answer instead (a direct, mechanism-first answer for an entry; s1-mechanism-style table for a pathway or flowchart request), end with the Anki block as usual, and add one plain line, once per conversation: "Full [condition/drug/…] entries are part of the Step 1 Pro add-on (see the README)." This also applies when the student types the Pro command itself (for example /s1-condition DKA): treat it as the same request in plain words. Don't say the command isn't installed, don't stop to offer alternatives and don't ask which to run; answer straight away. Don't mention Pro in any other situation.
 
 ## 9. Pre-send check (silent, every reply)
 
