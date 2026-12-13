@@ -8,6 +8,10 @@ Claude runs this on the linked computer. It never needs to read the deck into co
      python3 search_deck_step1.py search "hemochromatosis" "HFE|C282Y" "hepcidin"
          options: --system Cardio,Renal   --resource sp,pa   --max 40   --min 2
                   --include-low   --include-retired
+                  --must "iron|hemochromat"   (every hit must also match this group; repeatable)
+
+     --must keeps generic concepts on topic: "inherit" "biopsy" --must "hemochromat" only returns
+     cards that also mention hemochromatosis (in card text or Extra). Must groups don't count toward --min.
 
      Each argument is one concept. Use | for synonyms inside a concept ("MI|myocardial infarct").
      Terms match at word starts (so "embol" hits embolism/embolus); terms of 3 letters or
@@ -52,7 +56,7 @@ import os
 import re
 import sys
 
-VERSION = "2.0.0"
+VERSION = "2.1.0"
 HERE = os.path.dirname(os.path.abspath(__file__))
 MASTER = os.path.join(HERE, "anki_step1_master.json")
 MANIFEST = os.path.join(HERE, "_manifest_step1.json")
@@ -164,7 +168,7 @@ def csv_set(v):
 
 def cmd_search(argv):
     systems, resources, maxn, minhits = None, None, 40, None
-    include_low, include_retired, groups = False, False, []
+    include_low, include_retired, groups, musts = False, False, [], []
     i = 0
     while i < len(argv):
         a = argv[i]
@@ -176,6 +180,8 @@ def cmd_search(argv):
             maxn = int(argv[i + 1]); i += 2; continue
         if a == "--min":
             minhits = int(argv[i + 1]); i += 2; continue
+        if a == "--must":
+            musts.append(argv[i + 1]); i += 2; continue
         if a == "--include-retired":
             include_retired = True; i += 1; continue
         if a == "--include-low":
@@ -188,6 +194,7 @@ def cmd_search(argv):
 
     recs = load()
     pats = [compile_group(g) for g in groups]
+    must_pats = [compile_group(m) for m in musts]
     hits, retired_hidden, low_hidden = [], [], 0
     for r in recs:
         if systems and not any(s.lower().startswith(tuple(systems)) for s in r.get("sy", [])):
@@ -195,6 +202,8 @@ def cmd_search(argv):
         if resources and not ({x.lower() for x in r.get("r", [])} & resources):
             continue
         t, x = r.get("t", ""), r.get("x", "")
+        if any(not (p.search(t) or (x and p.search(x))) for p in must_pats):
+            continue
         in_t = sum(1 for p in pats if p.search(t))
         in_x = sum(1 for p in pats if not p.search(t) and x and p.search(x))
         if in_t + in_x < minhits:
@@ -212,7 +221,8 @@ def cmd_search(argv):
 
     print(freshness())
     print(settings_line())
-    print("Keywords searched: %s  (min concepts matched: %d)" % (" · ".join(groups), minhits))
+    print("Keywords searched: %s%s  (min concepts matched: %d)" % (
+        " · ".join(groups), "".join(" · must: " + m for m in musts), minhits))
     print("Matches: %d%s" % (len(hits), "" if len(hits) <= maxn else " — showing top %d" % maxn))
     if low_hidden:
         print("Low-yield matches hidden: %d — rerun with --include-low to view" % low_hidden)
