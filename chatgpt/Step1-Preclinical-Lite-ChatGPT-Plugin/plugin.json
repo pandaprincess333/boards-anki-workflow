@@ -1,0 +1,40 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "step1-preclinical",
+  "version": "3.2.1",
+  "description": "Study preclinical material, Step 1 and CBSE with mechanism chains, worked questions, comparisons and matches from your own Anki notes.",
+  "author": {
+    "name": "Vivian"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "step1",
+    "usmle",
+    "preclinical",
+    "anki",
+    "medical-education"
+  ],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/step1-setup/SKILL.md",
+      "interface": {
+        "displayName": "Step 1 Preclinical Lite",
+        "shortDescription": "Trace the mechanism",
+        "longDescription": "Study preclinical material, Step 1 and CBSE with mechanism chains, worked questions, comparisons and matches from your own Anki notes. Personal deck results require a selected local toolkit or a topic-specific results file.",
+        "developerName": "Vivian",
+        "category": "Education & Research",
+        "capabilities": [
+          "Explain practice questions",
+          "Use verified Anki matches"
+        ],
+        "defaultPrompt": [
+          "/step1-compare nephritic vs nephrotic syndromes",
+          "Help me set up my Step 1 Anki workflow."
+        ],
+        "brandColor": "#805124",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      }
+    }
+  }
+}

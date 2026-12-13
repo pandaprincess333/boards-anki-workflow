@@ -1,0 +1,63 @@
+INSTALL ANKICONNECT ONCE (DESKTOP ANKI)
+Anki > Tools > Add-ons > Get Add-ons: enter 2055492159 and confirm.
+Skip installation if AnkiConnect is already enabled. After installing
+or enabling it, quit Anki completely and reopen your study profile.
+Keep Anki open while Codex verifies the connection and refreshes the
+export. No setup, add-on, or open Anki window is needed for routine
+searches of an existing export.
+
+YOUR STEP 2 ANKI CARDS
+
+Start studying immediately if you want. Connect your cards when you want exact matches from your own collection. A note ID (NID) is the number Anki uses to find a note.
+
+FIRST EXPORT ON YOUR COMPUTER
+1. Use a desktop with Anki, your AnKing v12 Step 2 notes and Python 3. In Anki, open Tools → Add-ons → Get Add-ons, enter 2055492159 for AnkiConnect, then restart Anki. AnkiConnect is optional if you use the offline route below.
+2. Open your study profile. Keep Anki open and run Refresh-Step2-Export.command on Mac or Refresh-Step2-Export.bat on Windows in this folder. If a Mac launcher does not open, open Terminal in this folder and run python3 export_anki_step2.py. On Windows, open a terminal here and use py -3 instead of python3. Install Python from python.org if needed.
+3. The refresh writes anki_step2_master.json and a date/count manifest locally. Repeat about weekly, or after changing tag settings. Keep the master export and Anki collection on your computer. The chat receives the rows you choose to share.
+
+INITIAL SETUP: DESKTOP CODEX
+See the plugin's README for the full initial setup.
+1. Extract the entire ZIP from Downloads. In the ChatGPT desktop app,
+   switch to Codex and open the extracted folder as a local project.
+   Use the folder picker; do not upload the ZIP or individual files.
+2. If prompted, trust the project only if you recognize the source. In a new
+   local chat, ask: Install this plugin. Verify Step 2 CK Lite is enabled
+   in Plugins. Approve only the local file or command access needed.
+3. Open desktop Anki with the intended profile and AnkiConnect enabled
+   (add-on 2055492159). In Codex, ask: Connect to Anki using the AnkiConnect
+   add-on. Verify the local export shows a positive note count.
+4. Open a local project named Step Study and start a new local chat. Ask:
+   Add my existing step2_anki folder to this project as its local Anki source.
+   Use Documents/step2_anki in place. If this project cannot access that
+   folder, open Documents/step2_anki directly as the local project instead.
+   Do not move, copy, or upload the deck or export.
+5. Optionally type /help for commands. To test Anki, run:
+   /compare ulcerative colitis and Crohn disease
+
+USING CARDS WITH A QUESTION (MANUAL FALLBACK)
+Ask the tutor for 3–6 search concepts for the tested fact. Double-click Make-Step2-Matches in this folder (.command on Mac, .bat on Windows). Separate concepts with semicolons and synonyms with |. Use one line per item in a comparison. Press Return on an empty line to search. Choose the matching row numbers and press Return to skip optional retire candidates. Open the resulting Step2-Matches-….txt, then attach it with the same question or paste its contents. You can do the local part on a computer and use the resulting file in a phone chat.
+For an accompanying Pro add-on, the same program can include additional search evidence when run with --coverage.
+Copy the study line beginning with nid: into Anki → Browse. Its IDs select the notes in the study table. If you choose to change suspension or tags, do that yourself in Anki. Retire candidates have their own line. Retired notes are excluded from study tables.
+
+WHEN YOUR SCHOOL ALSO BLOCKS ANKI ADD-ONS
+You can use the whole tutor without Anki. You can also open Anki's Browse window yourself and paste the text of a relevant note. The tutor can discuss the text. Exact ID tables require the toolkit's own rendered output.
+For an offline export with IDs, quit Anki cleanly and make a local copy of your profile's collection.anki2 using Finder or Explorer. From the folder containing this guide, run python3 export_anki_step2.py --from-db "/full/path/to/the/copy/collection.anki2" (Windows: py -3 with your Windows path in quotes). Use an uncompressed SQLite collection copy. Then use the Matches launcher as usual. The exporter opens the database read-only. No AnkiConnect or AI plugin is needed. Profile locations are in the Anki manual.
+https://docs.ankiweb.net/files.html
+
+SETTINGS
+Open config.json in a plain-text editor. Keep its JSON punctuation. personal_tag_prefix selects your own cards. retire_tags is a list of tag prefixes. yield_override_tags takes high, mid and low lists. missed_questions_field names your missed-question field. Set current_rotation to IM, Surgery, Neuro, Psych, Peds, ObGyn, FM, EM or Dedicated. include_step1 and include_step3 control background sources. A Step 2 AnKing v12 tag must be present.
+Changes to inclusion, tags or missed-question fields take effect on the next refresh. Keep each exam's toolkit in its own folder.
+
+TROUBLESHOOTING
+• No export / NO_DECK — Refresh in the folder where you are running Matches.
+• Cannot reach AnkiConnect — Start Anki on this computer in the correct profile and check the add-on is enabled. The alternate offline route is above.
+• No matching cards — Broaden synonyms or use another term for the tested fact. A successful zero-match search differs from a missing export.
+• STALE or unknown date — Refresh. Download an offloaded iCloud file locally before retrying. For a custom exporter, keep its existing refresh launcher.
+• You can run python3 search_deck.py info from this folder for the date and settings.
+• A student account without file uploads can paste the verified block. Copy the coverage section too when you want the tutor to assess what your search covered.
+REFRESH FROM YOUR CODEX STUDY CHAT
+Open Anki with your Step 2 profile and AnkiConnect enabled. In a local
+Codex chat, type /updateanki (or /updateanki step2). This updates only
+the verified export and manifest in your selected toolkit. It does not edit
+cards or settings. Run the updated toolkit installer once if the local
+utility is missing. For a custom exporter, keep using its original workflow.

@@ -1,0 +1,1 @@
+Keep optional lectures in a separate folder for each block, for example courses/Renal. The Step 1 Pro workflow uses course files. A student can also attach a lecture directly in a Pro study chat.
