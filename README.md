@@ -4,6 +4,22 @@ Free USMLE study helpers for **Step 1 / preclerkship** and **Step 2 CK / shelf e
 
 Your deck never leaves your computer: small scripts on your computer search a copy of it and show only the matching cards.
 
+## What you get for free
+
+| What you want | Claude · Step 1 | Claude · Step 2 CK | ChatGPT | What you get |
+|---|---|---|---|---|
+| **Walk through a practice question** | `/s1-qa`, or just paste the question or a screenshot | `/s2-qa`, or just paste it | `/explain`, or upload a screenshot | What the question is really asking, the key clue (Step 1: the chain of reasoning · Step 2: the decision point), the answer and why, and the takeaway to remember |
+| **Ask anything** | Just type | Just type | Just type | A direct answer: mechanism first for Step 1, next-step decision first for Step 2 |
+| **Deep dive on a topic or question** | `/s1-full` | `/s2-full` | `/step1-full` · `/full` | Step 1: decoding the stem, the reasoning chain, the mechanism and a summary table · Step 2: stem analysis, reasoning and a decision table |
+| **Just the mechanism** | `/s1-mechanism` | — | `/step1-mechanism` | The cause → effect chain as one table |
+| **Workup or management algorithm** | — | `/s2-algorithm` | `/algorithm` | The algorithm as a step-by-step table |
+| **Tell look-alikes apart** | `/s1-compare` | `/s2-compare` | `/compare` | A side-by-side table of the differences that get tested |
+| **Your own Anki cards, every time** | Automatic | Automatic | Automatic | Every answer ends with a table of the matching cards from **your** AnKing deck and one search line to paste into Anki's **Browse**, so you know exactly what to unsuspend |
+| **See all commands** | `/s1-help` | `/s2-help` | `/help` | Every command, and which one to use for what |
+| **Setup and weekly refresh** | `/s1-setup` | `/s2-setup` | `/step1-setup` · `/step2-setup` · `/updateanki` | Installs the small search scripts, connects your deck, and keeps your card list fresh |
+
+Pro (Claude, optional) adds full walkthroughs with answer-choice tables, structured entries and proposed new cards: see [Pro](#pro-optional). ChatGPT commands belong to the separately maintained ChatGPT editions; type `/help` there for the current list.
+
 ## Which one do you use?
 
 | I study with… | Step 1 | Step 2 CK | Then |
