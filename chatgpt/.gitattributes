@@ -1,0 +1,3 @@
+# Preserve the packaged Windows launchers and Unix shebangs on checkout.
+*.bat -text whitespace=cr-at-eol
+*.command text eol=lf

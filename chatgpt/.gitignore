@@ -1,0 +1,53 @@
+# Local builds, review material and machine state
+/.local-review/
+dist/
+build/
+*.zip
+*.plugin
+*.tar.gz
+.DS_Store
+__MACOSX/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+*.log
+*.tmp
+*.bak
+*.pem
+*.key
+secrets.json
+auth.json
+credentials.json
+.codex/
+*-[Pp]ro-*/
+*-[Pp]ro/
+
+# Local study projects and their outputs
+Step Study*/
+step[12]_anki/
+anki_*.json
+_manifest*.json
+_legacy_v5_exports/
+.step*-refresh.lock
+.anki-refresh-*/
+Step[12]-Matches-*
+*.apkg
+*.colpkg
+*.anki2*
+*.anki21*
+*.sqlite*
+*.db
+*.db-*
+**/courses/*
+!**/courses/COURSE-FILES.txt
+
+# These are bundled, clean toolkit templates required by the installers.
+!/Step1-Preclinical-Lite-ChatGPT-Plugin/skills/step1-setup/assets/step1_anki/
+!/Step2-CK-Lite-ChatGPT-Plugin/skills/step2-setup/assets/step2_anki/
+**/step[12]_anki/AGENTS.md
+config.json
+!/Step1-Preclinical-Lite-ChatGPT-Plugin/skills/step1-setup/assets/step1_anki/config.json
+!/Step2-CK-Lite-ChatGPT-Plugin/skills/step2-setup/assets/step2_anki/config.json

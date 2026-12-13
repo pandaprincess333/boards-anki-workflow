@@ -4,6 +4,11 @@ Free study workflows for **USMLE Step 1 / preclerkship** and **Step 2 CK / shelf
 
 Claude never uploads your deck. Small scripts search an export of it on your own computer and read only the matching cards.
 
+## Choose your platform
+
+- **Claude** — Continue with the setup instructions below.
+- **ChatGPT / Codex** — Choose your exam in the [ChatGPT Lite installation guide](./chatgpt/README.md).
+
 ## What's free and what's Pro
 
 | Feature | Free | Pro |

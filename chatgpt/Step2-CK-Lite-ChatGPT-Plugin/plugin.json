@@ -1,0 +1,40 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "step2-ck",
+  "version": "2.2.1",
+  "description": "Study Step 2 CK and shelves with basic question reviews, decision algorithms, comparisons and matches from your own Anki notes.",
+  "author": {
+    "name": "Vivian"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "step2",
+    "usmle",
+    "shelf",
+    "anki",
+    "medical-education"
+  ],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/step2-setup/SKILL.md",
+      "interface": {
+        "displayName": "Step 2 CK Lite",
+        "shortDescription": "Practice shelf decisions",
+        "longDescription": "Study Step 2 CK and shelves with basic question reviews, decision algorithms, comparisons and matches from your own Anki notes. Personal deck results require a selected local toolkit or a topic-specific results file.",
+        "developerName": "Vivian",
+        "category": "Education & Research",
+        "capabilities": [
+          "Explain practice questions",
+          "Use verified Anki matches"
+        ],
+        "defaultPrompt": [
+          "/compare ulcerative colitis and Crohn disease",
+          "Help me set up my Step 2 Anki workflow."
+        ],
+        "brandColor": "#176665",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      }
+    }
+  }
+}
