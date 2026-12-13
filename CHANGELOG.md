@@ -1,5 +1,9 @@
 # Changelog
 
+## step1-preclinical 4.3.0 · step2-ck 3.3.0
+- Deck search: new --must "topic" option keeps generic search words (ultrasound, pregnancy, histology, inheritance) on topic, so every result also mentions the topic. Run /s1-setup or /s2-setup once to update your search script (search_deck_step1.py 2.2.0, search_deck.py 1.2.0).
+- The core skills pair generic search words with the topic, so suggested cards stay on topic.
+
 ## step1-preclinical 4.2.0 · step2-ck 3.2.0
 - New /s1-help and /s2-help: lists every command, what it outputs and the built-in features. Add a command or topic for details (for example /s2-help criteria, /s2-help settings).
 - Core skills now know the new Pro entries (step1-preclinical: procedure; step2-ck: anatomy, procedure, criteria) and send those requests to them when the Pro add-on is installed.
