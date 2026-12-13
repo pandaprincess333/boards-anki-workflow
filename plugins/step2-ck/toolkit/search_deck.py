@@ -7,9 +7,13 @@ Claude runs this on the student's computer. It never needs to read the deck into
   1) SEARCH (candidates for Claude to choose from)
      python3 search_deck.py search "aortic dissection" "tear|tearing" "blood pressure differential"
          options: --shelf IM,Surgery   --max 40   --min 2   --include-low   --include-retired
+                  --must "breast|mammar"   (every hit must also match this group; repeatable)
 
      Retired cards (config.json "retire_tags") are hidden by default; the output says how
      many matched so Claude knows they exist.
+
+     --must keeps generic concepts on topic: "ultrasound" "pregnan" --must "breast" only returns
+     cards that also mention breast (in card text or Extra). Must groups don't count toward --min.
 
      Each argument is one concept. Use | for synonyms inside a concept ("PE|pulmonary embol").
      Terms match at word starts (so "embol" hits embolism/embolus); terms of 3 letters or
@@ -42,7 +46,7 @@ import os
 import re
 import sys
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONFIG = os.path.join(HERE, "config.json")
 MASTER = os.path.join(HERE, "anki_step2_master.json")
@@ -160,7 +164,7 @@ def compile_group(arg):
 # ─────────────────────────────── commands ────────────────────────────────────
 
 def cmd_search(argv):
-    shelves, maxn, minhits, include_low, include_retired, groups = None, 40, None, False, False, []
+    shelves, maxn, minhits, include_low, include_retired, groups, musts = None, 40, None, False, False, [], []
     i = 0
     while i < len(argv):
         a = argv[i]
@@ -170,6 +174,8 @@ def cmd_search(argv):
             maxn = int(argv[i + 1]); i += 2; continue
         if a == "--min":
             minhits = int(argv[i + 1]); i += 2; continue
+        if a == "--must":
+            musts.append(argv[i + 1]); i += 2; continue
         if a == "--include-retired":
             include_retired = True; i += 1; continue
         if a == "--include-low":
@@ -182,6 +188,7 @@ def cmd_search(argv):
 
     recs, legacy = load()
     pats = [compile_group(g) for g in groups]
+    must_pats = [compile_group(m) for m in musts]
     hits, retired_hidden = [], []
     for r in recs:
         if shelves and not ({s.lower() for s in r.get("sh", [])} & shelves):
@@ -189,6 +196,8 @@ def cmd_search(argv):
         if not include_low and r.get("y") == "low" and r.get("s") != "s2":
             continue
         t, x = r.get("t", ""), r.get("x", "")
+        if any(not (p.search(t) or (x and p.search(x))) for p in must_pats):
+            continue
         in_t = sum(1 for p in pats if p.search(t))
         in_x = sum(1 for p in pats if not p.search(t) and x and p.search(x))
         if in_t + in_x < minhits:
@@ -203,7 +212,8 @@ def cmd_search(argv):
 
     print(freshness(legacy))
     print(settings_line())
-    print("Keywords searched: %s  (min concepts matched: %d)" % (" · ".join(groups), minhits))
+    print("Keywords searched: %s%s  (min concepts matched: %d)" % (
+        " · ".join(groups), "".join(" · must: " + m for m in musts), minhits))
     print("Matches: %d%s" % (len(hits), "" if len(hits) <= maxn else " — showing top %d" % maxn))
     if retired_hidden:
         print("Retired matches hidden: %d (%s) — rerun with --include-retired to view; never for study"

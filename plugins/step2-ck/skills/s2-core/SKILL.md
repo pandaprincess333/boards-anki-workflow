@@ -59,7 +59,7 @@ Settings: every `search` prints a `Settings:` line. The rotation setting is opti
 - Only if the student volunteers a rotation ("I'm on Surgery now") or asks to clear it, update `current_rotation` in config.json in place with a short python read-modify-write (empty string to clear), then carry on.
 
 Retrieval steps (all of them, every time):
-1. Pick 3–6 concepts from the learning objective (diagnosis, key finding, next step, drug or test). One concept per quoted argument, `|` for synonyms/abbreviations: `"PE|pulmonary embol" "Wells|D-dimer" "pregnan"`.
+1. Pick 3–6 concepts from the learning objective (diagnosis, key finding, next step, drug or test). One concept per quoted argument, `|` for synonyms/abbreviations: `"PE|pulmonary embol" "Wells|D-dimer" "pregnan"`. Never search a generic concept (ultrasound, pregnancy, biopsy, screening, surgery) without the topic: add `--must "topic|synonym"` so every hit also matches the topic, e.g. `"ultrasound" "pregnan" "biopsy" --must "breast|mammar"` (toolkit 1.1.0 or later, shown on the Settings line; on an older toolkit, leave generic concepts out).
 2. Run `search`. If fewer than 3 useful cards, run once more with broader synonyms or `--min 1`. Optional `--shelf IM,Surgery`.
 3. Choose cards that encode a decision rule, next step, threshold, algorithm or discriminator (max 20, fewest necessary). Skip mechanism-only cards.
 4. Run `table` ONCE with the chosen study NIDs, then retire candidates after `--retire` as `NID="reason"`. Add `:H`, `:M`, `:L` only to override default relevance:
