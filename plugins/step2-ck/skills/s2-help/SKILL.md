@@ -1,6 +1,6 @@
 ---
 name: s2-help
-description: "HELP for the Step 2 CK / shelf workflow. Use when the student types /s2-help, or asks what Step 2 commands, modes or entries exist, what a command does, which command to use for something, or what the workflow's built-in features are (Anki block, Gap Assessment, settings, deck refresh). With a command or topic after it (e.g., /s2-help criteria, /s2-help settings), explains just that one. Logistics only: no Anki block."
+description: "HELP for the Step 2 CK / shelf workflow. Use when the student types /s2-help, or asks what Step 2 commands, modes, entries or planning tools exist (including /s2-in-house for clerkship documents), what a command does, which command to use for something, or what the workflow's built-in features are (Anki block, Gap Assessment, settings, deck refresh). With a command or topic after it (e.g., /s2-help criteria, /s2-help settings), explains just that one. Logistics only: no Anki block."
 ---
 
 # Step 2 CK HELP
@@ -13,6 +13,7 @@ This is a logistics reply: no Anki block, no Gap Assessment, no medical content.
 - `/s2-help <command>` (with or without the slash or the `s2-` prefix, e.g., "nextstep", "/s2-drug", "qa") → the detail card (section 3) for that one command.
 - `/s2-help <topic>` where the topic is one of the built-in features in section 2d (anki, gap, settings, refresh, check, markers) → that feature's row expanded into 3–6 bullets, using only what the table and the core skill say.
 - "Which command should I use for X?" → name the one best command (and one alternative if close) in 1–2 lines, using the Notion Type map in 2c when the student names a Type letter.
+- "What should I make from my clerkship / course documents?" → /s2-in-house (attach the files with the command).
 - Anything else → the full overview.
 
 Availability marks: before showing the tables, check which skills are available in this session (the skill list). Mark each command ✅ if its skill is listed, 🔒 if it is a Pro command and the step2-ck-pro add-on's skills are not listed ("Pro add-on — see the README"). Never mark a free command 🔒. If the Pro skills are listed, /s2-qa shows the full walkthrough row only; otherwise the basic row only.
@@ -44,11 +45,12 @@ Availability marks: before showing the tables, check which skills are available 
 
 Every entry: interprets the search term as single (Type A), class (Type B) or comparison (Type C); searches your deck first so a mnemonic card can set the order; ends with the Anki block (and the Gap Assessment where marked).
 
-### 2c. Visuals and setup
+### 2c. Visuals, planning and setup
 
 | Command | What you get | Plan |
 |---|---|---|
 | /s2-flowchart | SVG flowchart card to paste into the Anki HTML editor (Notion Type E), then the Anki block | Pro |
+| /s2-in-house | Attach clerkship documents (case guides, slides, syllabi, objectives, reading lists): a prioritized list of entries to build, each with its /s2- command, tier, shelf, how well your deck covers it and how many of its cards are still new or suspended, plus a Build now / If time / Skip list. Planning only: no Anki block | Pro |
 | /s2-setup | Install, update or repair the toolkit on your computer, connect your Anki deck, change settings | Free |
 | /s2-help | This list | Free |
 
@@ -74,10 +76,10 @@ Find that command's skill file: the `SKILL.md` in the folder named for the skill
 |---|---|
 | Command | /s2-… (and any plain-language triggers) |
 | Use it for | 1 line |
-| Input | What to type after the command (search term, pasted stem) |
+| Input | What to type after the command (search term, pasted stem, or attached course documents for /s2-in-house) |
 | Output | The section list, one line per section (number + title only) |
 | Interpretation | Type A / B / C rule in one line, if the skill has one |
-| Ends with | Anki block, Gap Assessment (whichever apply) |
+| Ends with | Anki block, Gap Assessment (whichever apply); for /s2-in-house, the build list (no Anki block) |
 | Plan | Free or Pro (✅ / 🔒 as in section 1) |
 | Example | One example invocation |
 
