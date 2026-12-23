@@ -17,7 +17,7 @@ Type `/s1-help` for a list of every command, what it outputs and the built-in fe
 
 ## Pro add-on (step1-preclinical-pro)
 
-Installed on top of this plugin. Adds the full walkthrough (answer-key check, answer-choice table, Gap Assessment with proposed cards), the condition, drug, physiology, anatomy, molecular and procedure/testing-modality entries, course-material integration and `/s1-lecture`, and `/s1-pathway` SVG cards. See the repository README for how to get it.
+Installed on top of this plugin. Adds the full walkthrough (answer-key check, answer-choice table, Gap Assessment with proposed cards), the condition, drug, physiology, anatomy, molecular and procedure/testing-modality entries, course-material integration and `/s1-lecture`, and `/s1-pathway` dark-mode PNG cards. See the repository README for how to get it.
 
 ## Requirements (per student)
 

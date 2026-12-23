@@ -17,7 +17,7 @@ Type `/s2-help` for a list of every command, what it outputs and the built-in fe
 
 ## Pro add-on (step2-ck-pro)
 
-Installed on top of this plugin. Adds the full walkthrough (answer-choice table with trap types, Gap Assessment with proposed cards), the condition, drug, nextstep, physiology, anatomy, procedure/testing-modality and score/criteria entries, and `/s2-flowchart` SVG cards. See the repository README for how to get it.
+Installed on top of this plugin. Adds the full walkthrough (answer-choice table with trap types, Gap Assessment with proposed cards), the condition, drug, nextstep, physiology, anatomy, procedure/testing-modality and score/criteria entries, and `/s2-flowchart` dark-mode PNG cards. See the repository README for how to get it.
 
 ## Requirements (per student)
 

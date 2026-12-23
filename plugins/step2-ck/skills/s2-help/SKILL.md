@@ -49,7 +49,7 @@ Every entry: interprets the search term as single (Type A), class (Type B) or co
 
 | Command | What you get | Plan |
 |---|---|---|
-| /s2-flowchart | SVG flowchart card to paste into the Anki HTML editor (Notion Type E), then the Anki block | Pro |
+| /s2-flowchart | Dark-mode PNG flowchart card to drag into Anki (Notion Type E), then the Anki block | Pro |
 | /s2-in-house | Attach clerkship documents (case guides, slides, syllabi, objectives, reading lists): a prioritized list of entries to build, each with its /s2- command, tier, shelf, how well your deck covers it and how many of its cards are still new or suspended, plus a Build now / If time / Skip list. Planning only: no Anki block | Pro |
 | /s2-setup | Install, update or repair the toolkit on your computer, connect your Anki deck, change settings | Free |
 | /s2-help | This list | Free |

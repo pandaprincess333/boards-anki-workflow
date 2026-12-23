@@ -136,7 +136,7 @@ A one-row table becomes a vertical 2-column table (Field | Content). Canonical a
 | Molecular / biochem pathway entry | s1-molecular | Pro | Yes |
 | Procedure / test / testing-modality entry | s1-procedure | Pro | Yes |
 | STEP1-LECTURE, pasted or named lecture slides / objectives | s1-lecture | Pro | No |
-| "Anki" + flowchart / diagram / pathway / visual (SVG card) | s1-pathway | Pro | No |
+| "Anki" + flowchart / diagram / pathway / visual (PNG card) | s1-pathway | Pro | No |
 | No mode named | answer directly, mechanism-first, here | Free | No |
 
 Load the matching skill when the request fits one. For every entry, search the deck BEFORE writing the sections, because a retrieved mnemonic can reorder a section.

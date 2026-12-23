@@ -47,7 +47,7 @@ Every entry: interprets the search term as single (Type A), class with members (
 
 | Command | What you get | Plan |
 |---|---|---|
-| /s1-pathway | SVG pathway/flowchart card to paste into the Anki HTML editor (Notion Type E), then the Anki block | Pro |
+| /s1-pathway | Dark-mode PNG pathway/flowchart card to drag into Anki (Notion Type E), then the Anki block | Pro |
 | /s1-lecture | From pasted/attached slides or a lecture in your courses folder: board-relevant objectives, a canonical table, lecture-only vs board-tested content, Anki block | Pro |
 | /s1-setup | Install, update or repair the toolkit on your computer, connect your Anki deck, change settings, add course material | Free |
 | /s1-help | This list | Free |
