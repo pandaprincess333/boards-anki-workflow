@@ -1,7 +1,8 @@
 # Changelog
 
 ## step1-preclinical 4.3.0 · step2-ck 3.3.0
-- Deck search: new --must "topic" option keeps generic search words (ultrasound, pregnancy, histology, inheritance) on topic, so every result also mentions the topic. Run /s1-setup or /s2-setup once to update your search script (search_deck_step1.py 2.2.0, search_deck.py 1.2.0).
+- Deck search: new --must "topic" option keeps generic search words (ultrasound, pregnancy, histology, inheritance) on topic, so every result also mentions the topic. Run /s1-setup or /s2-setup once to update your search script (search_deck_step1.py 2.3.0, search_deck.py 1.3.0).
+- Deck search: new show command prints the full text and Extra field of chosen cards, so Claude checks what a card covers without opening your deck export. Search results mark cards that matched only in Extra.
 - The core skills pair generic search words with the topic, so suggested cards stay on topic.
 - Typing a Pro command without the Pro add-on (for example /s2-condition DKA) now gets the free answer, the Anki block and one line about Pro, instead of a "not installed" message.
 - /s2-help lists /s2-in-house, the new Pro command that plans entries from clerkship documents.

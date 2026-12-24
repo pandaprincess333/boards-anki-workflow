@@ -32,7 +32,7 @@ You don't need to tell Claude your rotation: it works out the shelf from each qu
 | File | What it does |
 |---|---|
 | `export_anki_step2.py` | Reads your deck through AnkiConnect and writes the export file |
-| `search_deck.py` | The deck search Claude runs (`search`, `table`, `info`) |
+| `search_deck.py` | The deck search Claude runs (`search`, `table`, `show`, `info`) |
 | `config.json` | Your settings: personal/retire/yield tags, optional rotation |
 | `Refresh Step 2 Export.command` / `(Windows).bat` | Double-click shortcuts that run the export |
 | `anki_step2_master.json` | Your deck export, created by the refresh. Don't share it; it holds your review data |

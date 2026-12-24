@@ -7,6 +7,7 @@ Tick each box. Anything unexpected → fix it on `dev` before releasing.
 - [ ] Medical answer ends with `### 🗂 Anki` pasted from the script (one NID string, Status column present)
 - [ ] No cloze syntax anywhere
 - [ ] No retired card in the table
+- [ ] Claude never opens the deck export itself (no command reads anki_step1_master.json / anki_step2_master.json except through the search script)
 - [ ] Settings line in the search output shows the sandbox's rotation / block
 
 ## Step 1 free (`step1` workspace)

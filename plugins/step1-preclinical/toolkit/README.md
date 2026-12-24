@@ -33,7 +33,7 @@ When your block changes, tell Claude ("my block is now Renal") or edit `current_
 | File | What it does |
 |---|---|
 | `export_anki_step1.py` | Reads your deck through AnkiConnect and writes the export file |
-| `search_deck_step1.py` | The deck search Claude runs (`search`, `table`, `info`) |
+| `search_deck_step1.py` | The deck search Claude runs (`search`, `table`, `show`, `info`) |
 | `course_search.py` | The course-material search Claude runs (`list`, `search`, `dump`) |
 | `config.json` | Your settings: current block, course mode, personal/retire/yield tags |
 | `Refresh Step 1 Export.command` / `(Windows).bat` | Double-click shortcuts that run the export |

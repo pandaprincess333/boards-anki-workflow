@@ -31,7 +31,12 @@ Claude runs this on the student's computer. It never needs to read the deck into
      the study table:
      python3 search_deck.py table 111:H 222 --retire 333="outdated: now X" 444="too easy"
 
-  3) INFO
+  3) SHOW (full wording of a few cards, to check what they really cover)
+     python3 search_deck.py show 1234567890123 2345678901234      (up to 12 per call)
+     Prints the full card text, the Extra field, yield and status. Read-only; retired cards
+     are shown too, marked 🗑. For checking only: the Anki table still comes from TABLE.
+
+  4) INFO
      python3 search_deck.py info        (toolkit version, export date, age, counts, settings)
 
 Reads anki_step2_master.json (written by export_anki_step2.py) and config.json in this folder.
@@ -46,13 +51,14 @@ import os
 import re
 import sys
 
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONFIG = os.path.join(HERE, "config.json")
 MASTER = os.path.join(HERE, "anki_step2_master.json")
 MANIFEST = os.path.join(HERE, "_manifest.json")
 STALE_DAYS = 7
 CELL_MAX = 200
+SHOW_MAX = 12
 
 SRC_RANK = {"s2": 0, "sp": 1, "bc": 2, "sm": 3, "s1": 4, "pp": 4, "s3": 5}
 YLD_RANK = {"high": 0, "mid": 1, "low": 3, "": 2}
@@ -225,9 +231,10 @@ def cmd_search(argv):
     print("| # | NID | Card Text | Src | Yield | Shelf | Status | Hit |")
     print("|---|-----|-----------|-----|-------|-------|--------|-----|")
     for k, (_, in_t, in_x, r) in enumerate(hits[:maxn], 1):
-        print("| %d | %s | %s | %s | %s | %s | %s | %d+%d |" % (
+        print("| %d | %s | %s | %s | %s | %s | %s | %s |" % (
             k, r["n"], one_line(r["t"], 160), r.get("s", ""), r.get("y", "") or "—",
-            ",".join(r.get("sh", [])) or "—", status(r), in_t, in_x))
+            ",".join(r.get("sh", [])) or "—", status(r),
+            "%d+%d%s" % (in_t, in_x, "" if in_t else " Extra only")))
     print("\nHit = concepts matched in card text + in Extra only. "
           "Next: python3 search_deck.py table NID[:H|M|L] ...")
 
@@ -306,6 +313,26 @@ def cmd_table(argv):
     print("\n" + freshness(legacy))
 
 
+def cmd_show(argv):
+    if not argv:
+        sys.exit("usage: search_deck.py show NID NID ...")
+    recs, legacy = load()
+    by_id = {r["n"]: r for r in recs}
+    nids = list(dict.fromkeys(a.partition(":")[0].strip() for a in argv))
+    for nid in nids[:SHOW_MAX]:
+        r = by_id.get(nid)
+        if not r:
+            print("%s · NOT IN DECK\n" % nid)
+            continue
+        print("%s · %s" % (nid, " · ".join([r.get("s", "") or "—", r.get("y", "") or "no yield", ",".join(r.get("sh", [])) or "no shelf"] + [status(r)])))
+        print("Text:  %s" % one_line(r.get("t"), 2000))
+        print("Extra: %s\n" % (one_line(r.get("x"), 2000) or "—"))
+    if len(nids) > SHOW_MAX:
+        print("(%d more not shown — %d cards per call)" % (len(nids) - SHOW_MAX, SHOW_MAX))
+    print("Extra is background on the back of the card: a fact found only there is not tested, so it is not coverage.")
+    print(freshness(legacy))
+
+
 def cmd_info():
     print("Toolkit version: %s" % VERSION)
     recs, legacy = load()
@@ -318,11 +345,12 @@ def cmd_info():
 
 
 def main():
-    if len(sys.argv) < 2 or sys.argv[1] not in ("search", "table", "info"):
+    if len(sys.argv) < 2 or sys.argv[1] not in ("search", "table", "show", "info"):
         print(__doc__)
         sys.exit(1)
     {"search": lambda: cmd_search(sys.argv[2:]),
      "table": lambda: cmd_table(sys.argv[2:]),
+     "show": lambda: cmd_show(sys.argv[2:]),
      "info": cmd_info}[sys.argv[1]]()
 
 

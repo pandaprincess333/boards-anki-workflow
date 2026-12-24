@@ -40,7 +40,12 @@ Claude runs this on the linked computer. It never needs to read the deck into co
        🟠 MED   high or mid yield, or linked to a question, or your own card
        🟡 LOW   everything else (low or untagged yield, Step 2-only cards)
 
-  3) INFO
+  3) SHOW (full wording of a few cards, to check what they really cover)
+     python3 search_deck_step1.py show 1234567890123 2345678901234      (up to 12 per call)
+     Prints the full card text, the Extra field, yield and status. Read-only; retired cards
+     are shown too, marked 🗑. For checking only: the Anki table still comes from TABLE.
+
+  4) INFO
      python3 search_deck_step1.py info        (toolkit version, export date, counts, settings)
 
 Every `search` also prints a Settings line (current_block and course_mode from config.json,
@@ -56,7 +61,7 @@ import os
 import re
 import sys
 
-VERSION = "2.2.0"
+VERSION = "2.3.0"
 HERE = os.path.dirname(os.path.abspath(__file__))
 MASTER = os.path.join(HERE, "anki_step1_master.json")
 MANIFEST = os.path.join(HERE, "_manifest_step1.json")
@@ -64,6 +69,7 @@ CONFIG = os.path.join(HERE, "config.json")
 COURSES = os.path.join(HERE, "courses")
 STALE_DAYS = 7
 CELL_MAX = 200
+SHOW_MAX = 12
 
 YLD_RANK = {"high": 0, "mid": 1, "": 2, "low": 3}
 LABEL = {"H": "🔴 HIGH", "M": "🟠 MED", "L": "🟡 LOW"}
@@ -236,9 +242,10 @@ def cmd_search(argv):
     print("| # | NID | Card Text | Src | Yield | Qs | Systems | Status | Hit |")
     print("|---|-----|-----------|-----|-------|----|---------|--------|-----|")
     for k, (_, in_t, in_x, r) in enumerate(hits[:maxn], 1):
-        print("| %d | %s | %s | %s | %s | %s | %s | %s | %d+%d |" % (
+        print("| %d | %s | %s | %s | %s | %s | %s | %s | %s |" % (
             k, r["n"], one_line(r["t"], 160), r.get("s", ""), r.get("y", "") or "—",
-            r.get("q", 0) or "—", ",".join(r.get("sy", [])) or "—", status(r), in_t, in_x))
+            r.get("q", 0) or "—", ",".join(r.get("sy", [])) or "—", status(r),
+            "%d+%d%s" % (in_t, in_x, "" if in_t else " Extra only")))
     print("\nSrc: s1 AnKing Step 1 · pp your own card · s2 Step 2-only. "
           "Qs = linked UWorld/NBME questions. Hit = concepts matched in card text + in Extra only.")
     print("Next: python3 search_deck_step1.py table NID[:H|M|L] ... [--retire NID=\"reason\"]")
@@ -318,6 +325,26 @@ def cmd_table(argv):
     print("\n" + freshness())
 
 
+def cmd_show(argv):
+    if not argv:
+        sys.exit("usage: search_deck_step1.py show NID NID ...")
+    recs = load()
+    by_id = {r["n"]: r for r in recs}
+    nids = list(dict.fromkeys(a.partition(":")[0].strip() for a in argv))
+    for nid in nids[:SHOW_MAX]:
+        r = by_id.get(nid)
+        if not r:
+            print("%s · NOT IN DECK\n" % nid)
+            continue
+        print("%s · %s" % (nid, " · ".join([r.get("s", "") or "—", r.get("y", "") or "no yield", "Qs %s" % (r.get("q", 0) or 0)] + [status(r)])))
+        print("Text:  %s" % one_line(r.get("t"), 2000))
+        print("Extra: %s\n" % (one_line(r.get("x"), 2000) or "—"))
+    if len(nids) > SHOW_MAX:
+        print("(%d more not shown — %d cards per call)" % (len(nids) - SHOW_MAX, SHOW_MAX))
+    print("Extra is background on the back of the card: a fact found only there is not tested, so it is not coverage.")
+    print(freshness())
+
+
 def cmd_info():
     load()
     print("Toolkit version: %s" % VERSION)
@@ -333,11 +360,12 @@ def cmd_info():
 
 
 def main():
-    if len(sys.argv) < 2 or sys.argv[1] not in ("search", "table", "info"):
+    if len(sys.argv) < 2 or sys.argv[1] not in ("search", "table", "show", "info"):
         print(__doc__)
         sys.exit(1)
     {"search": lambda: cmd_search(sys.argv[2:]),
      "table": lambda: cmd_table(sys.argv[2:]),
+     "show": lambda: cmd_show(sys.argv[2:]),
      "info": cmd_info}[sys.argv[1]]()
 
 

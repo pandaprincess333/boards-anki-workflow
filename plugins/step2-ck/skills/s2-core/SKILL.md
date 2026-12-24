@@ -66,6 +66,10 @@ Retrieval steps (all of them, every time):
    `python3 search_deck.py table 1532189052771:H 1471824793615 --retire 1576856595020="low yield: coarctation detail not tested here"`
 5. Paste the output exactly. No editing text, reordering rows, dropping the Status column or adding NID strings.
 
+Checking a card's wording or a possible gap: search results cut the text at 160 characters and don't show Extra. Never open the export for this; use the script (toolkit 1.3.0 or later, shown on the Settings line; on an older toolkit, work from the search output and say nothing about it):
+- Full wording of up to 12 cards: `python3 search_deck.py show NID NID ...` (text, Extra, yield, status; retired cards too). It is for checking only and never replaces `table`.
+- Is a fact anywhere in the deck: `python3 search_deck.py search "fact word|synonym" --must "topic|synonym" --min 1 --include-low --include-retired`, then `show` the likely cards. "Extra only" in the Hit column means the words are not in the card text.
+
 Card fields: `s` (s2 Step 2 shelf · sp SketchyPharm · bc Bootcamp · sm SketchyMicro · s1 other Step 1 · s3 Step 3 · pp personal), `y` (high/mid/low/blank; personal yield tags override AnKing), `sh` (shelf tags), Status (active / new / ⏸ suspended / 🗑 retired · 3+ lapses · missed-Q · flagged).
 
 Relevance: 🔴 HIGH = s2 high-yield, the card alone likely answers it · 🟠 MED = other s2, or sp/bc high/mid directly decision-relevant · 🟡 LOW = Step 1 background. Rank s2 > sp > bc > sm, then high > mid > blank > low. At equal relevance prefer 3+ lapses or missed-Q cards.
@@ -86,7 +90,7 @@ Keywords searched: [from the script]
 
 No other NID strings. If nothing matches: `Keywords searched: … No matching cards found.`
 
-The Gap Assessment is a Pro feature. It appears only where a step2-ck-pro skill requires it: the full question walkthrough (s2-qa-full) and the condition, drug, nextstep, anatomy, procedure and criteria entries, each with its own gap rules. Free skills never run a Gap Assessment and never propose cards.
+The Gap Assessment is a Pro feature. It appears only where a step2-ck-pro skill requires it: the full question walkthrough (s2-qa-full) and the condition, drug, nextstep, anatomy, procedure and criteria entries, each with its own gap rules. One rule applies to all of them: a fact found only in a card's Extra field is not coverage, because the card never tests it. Write "Mentioned in Extra of nid:X, not tested" and treat the gap as open. Free skills never run a Gap Assessment and never propose cards.
 
 ## 4. Pre-send check (silent)
 

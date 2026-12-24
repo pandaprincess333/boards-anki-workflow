@@ -96,6 +96,10 @@ Retired cards (the tags in config.json `retire_tags`): the student retires cards
 - A retired card is not evidence of what's correct; it may be the out-of-date version.
 - With no retire tags set, nothing is hidden this way and none of this applies.
 
+Checking a card's wording or a possible gap: search results cut the text at 160 characters and don't show Extra. Never open the export for this; use the script (toolkit 2.3.0 or later, shown on the Settings line; on an older toolkit, work from the search output and say nothing about it):
+- Full wording of up to 12 cards: `python3 search_deck_step1.py show NID NID ...` (text, Extra, yield, status; retired cards too). It is for checking only and never replaces `table`.
+- Is a fact anywhere in the deck: `python3 search_deck_step1.py search "fact word|synonym" --must "topic|synonym" --min 1 --include-low --include-retired`, then `show` the likely cards. "Extra only" in the Hit column means the words are not in the card text.
+
 Retire candidates (any mode): a non-retired card that contradicts current UWorld/NBME/First Aid content, is misleading or poorly worded, is trivially easy, or is low yield for Step 1 (Step 2 management minutiae, untested eponyms, outdated drug of choice) goes after `--retire NID="[outdated / misleading / too easy / low yield]: [one-clause reason]"`, never in the study list and never as loose lines. The script prints its own 🗑 table and NID string; the student tags those cards in Anki.
 
 ## 5. The Anki block (exact order)
