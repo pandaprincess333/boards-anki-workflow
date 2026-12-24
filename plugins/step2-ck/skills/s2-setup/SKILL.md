@@ -11,6 +11,8 @@ The plugin carries the current toolkit in its `toolkit/` folder, two levels up f
 
 Run commands on the student's computer as s2-core §2 describes (device_bash when present, otherwise Bash on their own computer).
 
+Never open or parse the deck export (`*_master.json`) yourself, even to check its structure. Use `search_deck.py`: `info` for the date, counts and settings, `search` for a trial search, `show NID` for one card's full text.
+
 ## 0. Sandbox sessions
 
 If the environment variable `STEP2_ANKI_DIR` is set, this is a maintainer test or development session: use that folder as the toolkit folder everywhere below. If it has no toolkit, install the toolkit into it (step 2) without asking where to put it and without requesting access to Documents. Never touch any other step2_anki folder in such a session.
