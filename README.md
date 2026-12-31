@@ -44,7 +44,7 @@ You need the **Claude desktop app** (Mac or Windows) on a paid Claude plan.
 2. **Start a new chat and type the setup command** (`/s1-setup` or `/s2-setup`).
 3. **Allow the folder.** Claude asks to use your **Documents** folder so it can create the `step1_anki` / `step2_anki` folder. Click **Allow**.
 4. **Run the refresh once,** with Anki open. Open that folder in Documents and double-click **Refresh Step 1 Export** (or **Step 2**).
-   - **Mac, first time only:** macOS may say it can't be opened. Right-click the file → **Open** → **Open**.
+   - **Mac, first time only:** macOS may block the file. Close the message, open **System Settings → Privacy & Security**, scroll down to **Security** and click **Open Anyway**. (On macOS 14 or earlier, you can right-click the file → **Open** → **Open** instead.)
    - **Windows:** double-click the file ending in **(Windows)**.
 
    *You should see:* a window that says **"Wrote … notes"** and ends with **"Done"**. Then tell Claude "done".
@@ -54,6 +54,31 @@ You need the **Claude desktop app** (Mac or Windows) on a paid Claude plan.
 **Every day:** ask questions in a normal chat, or paste a practice question or screenshot. Every answer ends with a table of your matching cards.
 **Once a week:** run the refresh again (step 4) so new reviews and unsuspends show up.
 **Updating:** download the new file from the links above and install it the same way. It replaces the old one. Run the setup command once if the release notes say so.
+
+<details>
+<summary><b>Optional: a Claude project for each exam</b> (recommended if you study for both)</summary>
+
+A project keeps Step 1 and Step 2 answers from mixing. In Claude, create a **Project** for each exam, open its **instructions**, paste the matching text, and start your study chats inside it.
+
+**Step 1 project:**
+
+```
+For any medical or basic-science question, load the step1-preclinical:s1-core
+skill before answering and follow it. For a pasted question or screenshot, use
+/s1-qa. Never use step2-ck or step2-ck-pro skills in this project.
+Questions about setup or this workflow need no Anki table.
+```
+
+**Step 2 project:**
+
+```
+For any medical question, load the step2-ck:s2-core skill before answering and
+follow it. For a pasted question or screenshot, use /s2-qa. Never use
+step1-preclinical or step1-preclinical-pro skills in this project.
+Questions about setup or this workflow need no Anki table.
+```
+
+</details>
 
 ### Pro (optional)
 
@@ -104,11 +129,26 @@ Pro (Claude, optional) adds full walkthroughs with answer-choice tables, structu
 
 ## Help
 
-- **"Plugin not loaded" or no Anki table:** check the plugin is switched on, start a new chat, and run the setup command again.
-- **A ⚠️ STALE line under the table:** your export is more than a week old. Run the refresh.
-- **"No AnKing notes found":** Anki was open on a profile without the AnKing deck. Switch profiles and refresh.
-- Step-by-step guides with pictures (Claude): [Step 1 guide](docs/Step1%20Claude%20Workflow%20Setup%20Guide.pdf) · [Step 2 guide](docs/Step2%20Claude%20Workflow%20Setup%20Guide.pdf)
-- Still stuck? [Open an issue](https://github.com/pandaprincess333/boards-anki-workflow/issues/new) and describe what you see (never attach your deck export).
+**Claude:**
+
+| You see | Do this |
+|---|---|
+| "Plugin not loaded", or no Anki table | Check the plugin is switched on, start a new chat, and run the setup command again |
+| "Anki deck not reachable", or Claude can't find the folder | Open the chat in the desktop app on the computer that has Anki. Then choose **+ → Add folder** and pick `step1_anki` or `step2_anki` |
+| `NO_DECK` | You haven't run the refresh yet. Open Anki and double-click the refresh shortcut |
+| "Could not reach AnkiConnect" | Open Anki, check that AnkiConnect is listed under **Tools → Add-ons**, restart Anki, and refresh again |
+| "No AnKing … notes found" | Anki is open on a profile without the AnKing deck, or the deck is older than v12. Switch profiles or update the deck, then refresh |
+| ⚠️ STALE under the table | Your export is more than a week old. Run the refresh |
+| Mac blocks the refresh shortcut | **System Settings → Privacy & Security → Open Anyway** (step 4 of the setup) |
+| `python3` not found | Mac: run `xcode-select --install` in Terminal. Windows: reinstall Python with **"Add python.exe to PATH"** ticked |
+| "… is part of the Pro add-on" | That feature needs Pro. If you're a member, check the Pro plugin is installed and switched on, then start a new chat |
+| "Install the free … plugin" | Pro is installed without the free plugin. Install the free one too |
+
+**Not sure what to type?** `/s1-help` or `/s2-help` lists every command.
+
+**ChatGPT:** see the troubleshooting in your exam's [setup guide](#set-up-on-chatgpt).
+
+Still stuck? [Open an issue](https://github.com/pandaprincess333/boards-anki-workflow/issues/new) and describe what you see (never attach your deck export).
 
 ---
 
@@ -129,8 +169,8 @@ Update with `/plugin marketplace update boards-anki-workflow`.
 
 | Edition | Current version | Plugin ID |
 |---|---|---|
-| Step 1 for Claude (free) | 4.2.0 | `step1-preclinical` |
-| Step 2 for Claude (free) | 3.2.0 | `step2-ck` |
+| Step 1 for Claude (free) | 4.3.0 | `step1-preclinical` |
+| Step 2 for Claude (free) | 3.3.0 | `step2-ck` |
 | Step 1 for ChatGPT (free): Step 1 Preclinical Lite | 3.2.1 (adapted from Claude 3.0.0) | `step1-preclinical` (ChatGPT catalog `boards-anki-step1-preclinical`) |
 | Step 2 for ChatGPT (free): Step 2 CK Lite | 2.2.1 (adapted from Claude 2.0.0) | `step2-ck` (ChatGPT catalog `boards-anki-step2-ck`) |
 
@@ -142,7 +182,6 @@ Version numbers are separate per assistant, so a ChatGPT number isn't comparable
 |---|---|
 | `plugins/step1-preclinical/`, `plugins/step2-ck/` | Claude free plugins (skills, reply check, search scripts) |
 | `.claude-plugin/marketplace.json` | Claude Code catalog |
-| `docs/` | Claude setup guides (PDF) |
 | `scripts/build.sh` | Packages each Claude plugin |
 | `chatgpt/` | ChatGPT / Codex editions, guide, changelog and contributor rules |
 | `AGENTS.md` | Rules for ChatGPT / Codex contributors |
