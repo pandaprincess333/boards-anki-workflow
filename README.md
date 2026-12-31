@@ -57,8 +57,7 @@ You need the **Claude desktop app** (Mac or Windows) on a paid Claude plan.
 
 ### Pro (optional)
 
-<!-- Remove this block until the Patreon page is live. -->
-Pro adds full question walkthroughs with answer-choice tables, structured entries (condition, drug, physiology, anatomy, molecular and procedure for Step 1; condition, drug, next step, physiology, anatomy, procedure and criteria for Step 2), Gap Assessments with proposed new cards, lecture breakdowns and flowchart cards. **Get Pro:** [Patreon](https://www.patreon.com/YOUR-PAGE). You install the Pro file the same way, after the free one.
+Pro adds full question walkthroughs with answer-choice tables, structured entries (condition, drug, physiology, anatomy, molecular and procedure for Step 1; condition, drug, next step, physiology, anatomy, procedure and criteria for Step 2), Gap Assessments with proposed new cards, lecture breakdowns and flowchart cards. **Get Pro:** [Patreon](https://www.patreon.com/cw/PandaPrincess333). You install the Pro file the same way, after the free one.
 
 ---
 
